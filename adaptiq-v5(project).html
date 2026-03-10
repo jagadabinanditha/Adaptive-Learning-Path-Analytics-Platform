@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdaptIQ — AI-Powered Coding Education Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb;--white:#ffffff;--card:#ffffff;--border:#e2e8f5;--border2:#c8d3ed;
+  --text:#0b1437;--text2:#1e3056;--muted:#5a6e95;--muted2:#8fa0be;
+  --blue:#3b5bdb;--blue-d:#2f4ac7;--blue-lt:#edf2ff;--blue-md:#bac8ff;
+  --indigo:#4c6ef5;--violet:#7950f2;--green:#2f9e44;--green-lt:#ebfbee;--green-md:#b2f2bb;
+  --teal:#0c8599;--teal-lt:#e3fafc;--orange:#e67700;--orange-lt:#fff9db;
+  --red:#c92a2a;--red-lt:#fff5f5;--pink:#c2255c;--pink-lt:#fff0f6;
+  --cyan:#1098ad;--cyan-lt:#e3fafc;--yellow:#f59f00;--yellow-lt:#fff9db;
+  --s1:0 1px 3px rgba(11,20,55,.07),0 1px 2px rgba(11,20,55,.04);
+  --s2:0 4px 16px rgba(11,20,55,.09),0 2px 6px rgba(11,20,55,.05);
+  --s3:0 12px 40px rgba(11,20,55,.12),0 4px 12px rgba(11,20,55,.06);
+  --s4:0 24px 64px rgba(11,20,55,.16);
+  --r:12px;--r2:8px;--r3:18px;--r4:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+button{font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;}
+input,textarea,select{font-family:'Plus Jakarta Sans',sans-serif;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+/* ── ROUTER ── */
+.pg{display:none!important;}
+.pg.on{display:block!important;}
+.app{display:none!important;}
+.app.on{display:flex!important;min-height:100vh;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes pop{0%{opacity:0;transform:scale(.95);}100%{opacity:1;transform:scale(1);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+@keyframes ping{0%{transform:scale(1);opacity:1;}80%,100%{transform:scale(1.8);opacity:0;}}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.fu{animation:fadeUp .45s ease both;}
+.d1{animation-delay:.07s;}.d2{animation-delay:.14s;}.d3{animation-delay:.21s;}.d4{animation-delay:.28s;}.d5{animation-delay:.35s;}
+
+/* ══════════════════════════════════
+   LANDING / AUTH PAGES
+══════════════════════════════════ */
+.l-page{min-height:100vh;background:linear-gradient(160deg,#0b1437 0%,#1a2a6c 40%,#23074d 100%);position:relative;overflow:hidden;}
+.l-blob1{position:absolute;top:-150px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(59,91,219,.18),transparent 70%);border-radius:50%;pointer-events:none;}
+.l-blob2{position:absolute;bottom:-100px;left:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(121,80,242,.14),transparent 70%);border-radius:50%;pointer-events:none;}
+.l-blob3{position:absolute;top:40%;left:50%;width:300px;height:300px;background:radial-gradient(circle,rgba(16,152,173,.1),transparent 70%);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);}
+.l-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(59,91,219,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(59,91,219,.04) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;}
+
+/* Nav */
+.l-nav{display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;position:relative;z-index:10;border-bottom:1px solid rgba(255,255,255,.07);}
+.l-logo{display:flex;align-items:center;gap:10px;}
+.l-logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3b5bdb,#7950f2);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.95rem;color:white;box-shadow:0 4px 14px rgba(59,91,219,.4);}
+.l-logo-text{font-family:'Bricolage Grotesque',sans-serif;font-size:1.3rem;font-weight:800;color:white;letter-spacing:-.5px;}
+.l-logo-text span{color:#74c0fc;}
+.l-nav-links{display:flex;gap:6px;}
+.l-nav-links a{padding:7px 14px;border-radius:8px;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.55);transition:all .2s;cursor:pointer;}
+.l-nav-links a:hover{background:rgba(255,255,255,.07);color:white;}
+.l-nav-btns{display:flex;gap:9px;}
+.btn-ghost-wh{background:transparent;border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);padding:8px 20px;border-radius:9px;font-size:.85rem;font-weight:600;transition:all .2s;}
+.btn-ghost-wh:hover{border-color:rgba(255,255,255,.5);color:white;}
+.btn-blue{background:linear-gradient(135deg,#3b5bdb,#7950f2);color:white;border:none;padding:9px 22px;border-radius:9px;font-size:.85rem;font-weight:700;box-shadow:0 4px 14px rgba(59,91,219,.35);transition:all .22s;}
+.btn-blue:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(59,91,219,.5);}
+
+/* Hero */
+.hero{max-width:1200px;margin:0 auto;padding:80px 5% 60px;display:grid;grid-template-columns:1fr 460px;gap:60px;align-items:center;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(59,91,219,.18);border:1px solid rgba(59,91,219,.35);color:#74c0fc;padding:6px 14px;border-radius:20px;font-size:.77rem;font-weight:700;margin-bottom:22px;}
+.hero-dot{width:7px;height:7px;background:#74c0fc;border-radius:50%;position:relative;}
+.hero-dot::after{content:'';position:absolute;inset:0;background:#74c0fc;border-radius:50%;animation:ping 1.5s infinite;}
+h1.ht{font-family:'Bricolage Grotesque',sans-serif;font-size:3.5rem;font-weight:800;line-height:1.08;letter-spacing:-1.5px;color:white;margin-bottom:18px;}
+h1.ht .g1{background:linear-gradient(135deg,#74c0fc,#91a7ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+h1.ht .g2{background:linear-gradient(135deg,#ffa94d,#ff6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.h-sub{font-size:1.05rem;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:30px;max-width:480px;}
+.h-acts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+.btn-hero{padding:13px 28px;border-radius:11px;font-size:.96rem;font-weight:700;border:none;transition:all .25s;cursor:pointer;display:inline-flex;align-items:center;gap:8px;}
+.btn-hero-blue{background:linear-gradient(135deg,#3b5bdb,#7950f2);color:white;box-shadow:0 6px 22px rgba(59,91,219,.38);}
+.btn-hero-blue:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(59,91,219,.5);}
+.btn-hero-wh{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:white;backdrop-filter:blur(10px);}
+.btn-hero-wh:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);}
+.h-stats{display:flex;gap:26px;padding:20px 0;border-top:1px solid rgba(255,255,255,.1);}
+.hs-n{font-family:'Bricolage Grotesque',sans-serif;font-size:2rem;font-weight:800;color:white;}
+.hs-l{font-size:.73rem;color:rgba(255,255,255,.45);margin-top:2px;}
+
+/* Auth Card */
+.auth-card{background:rgba(255,255,255,.97);border-radius:var(--r4);box-shadow:var(--s4),0 0 0 1px rgba(255,255,255,.1);padding:34px;position:relative;overflow:hidden;animation:pop .5s ease both;}
+.auth-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#3b5bdb,#7950f2,#e64980);}
+.auth-tabs{display:flex;background:var(--bg);border-radius:10px;padding:3px;gap:2px;margin-bottom:22px;}
+.auth-tab{flex:1;padding:9px;border-radius:8px;border:none;background:transparent;font-size:.83rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;}
+.auth-tab.on{background:white;color:var(--blue);box-shadow:var(--s1);}
+.auth-title{font-family:'Bricolage Grotesque',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:4px;color:var(--text);}
+.auth-sub{font-size:.81rem;color:var(--muted);margin-bottom:18px;}
+.ff{margin-bottom:13px;}
+.ff label{display:block;font-size:.73rem;font-weight:700;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+.ff input,.ff select{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:.88rem;color:var(--text);background:var(--bg);transition:all .2s;outline:none;}
+.ff input:focus,.ff select:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 3px rgba(59,91,219,.1);}
+.ff-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.submit-btn{width:100%;background:linear-gradient(135deg,var(--blue),var(--violet));color:white;border:none;padding:12px;border-radius:10px;font-size:.93rem;font-weight:700;cursor:pointer;transition:all .25s;margin-top:5px;}
+.submit-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(59,91,219,.35);}
+.auth-divider{text-align:center;font-size:.75rem;color:var(--muted);margin:14px 0;position:relative;}
+.auth-divider::before,.auth-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border);}
+.auth-divider::before{left:0;} .auth-divider::after{right:0;}
+.quick-access{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;}
+.qa-chip{background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:8px 6px;font-size:.73rem;font-weight:600;color:var(--text2);cursor:pointer;transition:all .2s;text-align:center;}
+.qa-chip:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-lt);}
+.err-msg{background:var(--red-lt);border:1.5px solid #ffc9c9;border-radius:8px;padding:9px 12px;font-size:.8rem;color:var(--red);margin-bottom:12px;display:none;}
+.err-msg.show{display:block;}
+.suc-msg{background:var(--green-lt);border:1.5px solid var(--green-md);border-radius:8px;padding:9px 12px;font-size:.8rem;color:var(--green);margin-bottom:12px;display:none;}
+.suc-msg.show{display:block;}
+
+/* Features section */
+.feat-sec{padding:80px 5%;background:rgba(255,255,255,.03);}
+.feat-inner{max-width:1200px;margin:0 auto;}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(59,91,219,.15);border:1px solid rgba(59,91,219,.25);color:#74c0fc;padding:4px 12px;border-radius:20px;font-size:.74rem;font-weight:700;margin-bottom:12px;}
+.sec-h{font-family:'Bricolage Grotesque',sans-serif;font-size:2.3rem;font-weight:800;color:white;letter-spacing:-1px;margin-bottom:10px;}
+.sec-p{font-size:.96rem;color:rgba(255,255,255,.5);line-height:1.72;max-width:500px;}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;}
+.feat-c{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r3);padding:22px 18px;transition:all .3s;cursor:pointer;}
+.feat-c:hover{transform:translateY(-5px);background:rgba(255,255,255,.08);border-color:rgba(59,91,219,.4);}
+.feat-ic{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:13px;}
+.feat-nm{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.93rem;color:white;margin-bottom:7px;}
+.feat-ds{font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.62;}
+
+/* Landing footer */
+.l-foot{background:rgba(0,0,0,.3);padding:40px 5%;text-align:center;border-top:1px solid rgba(255,255,255,.07);position:relative;z-index:1;}
+.lf-logo{font-family:'Bricolage Grotesque',sans-serif;font-size:1.5rem;font-weight:800;color:white;margin-bottom:8px;}
+.lf-logo span{color:#74c0fc;}
+.lf-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;}
+.lf-links a{color:rgba(255,255,255,.35);font-size:.81rem;cursor:pointer;transition:color .2s;}
+.lf-links a:hover{color:white;}
+.lf-copy{color:rgba(255,255,255,.2);font-size:.72rem;}
+
+/* ══════════════════════════════════
+   APP SHELL
+══════════════════════════════════ */
+.sidebar{width:248px;flex-shrink:0;background:white;border-right:1.5px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100;}
+.sb-top{padding:18px 17px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px;}
+.sb-logo-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#3b5bdb,#7950f2);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.82rem;color:white;box-shadow:0 3px 9px rgba(59,91,219,.3);}
+.sb-logo-text{font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;font-weight:800;color:var(--text);}
+.sb-logo-text span{color:var(--blue);}
+.sb-sec{padding:10px 15px 4px;font-size:.62rem;font-weight:800;color:var(--muted2);text-transform:uppercase;letter-spacing:1.8px;}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 13px;margin:1px 7px;border-radius:9px;cursor:pointer;transition:all .17s;color:var(--muted);font-size:.84rem;font-weight:500;}
+.sb-item:hover{background:var(--bg);color:var(--text);}
+.sb-item.on{background:var(--blue-lt);color:var(--blue);font-weight:700;}
+.sb-item .ico{font-size:.9rem;width:18px;text-align:center;flex-shrink:0;}
+.sb-badge{margin-left:auto;background:var(--red);color:white;border-radius:9px;padding:1px 6px;font-size:.61rem;font-weight:800;}
+.sb-dot{margin-left:auto;width:6px;height:6px;background:var(--green);border-radius:50%;}
+.sb-user{margin:12px 11px 6px;background:linear-gradient(135deg,var(--blue-lt),#f3f0ff);border:1.5px solid var(--blue-md);border-radius:var(--r);padding:13px;}
+.sb-u-row{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.sb-av{width:35px;height:35px;border-radius:9px;background:white;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:var(--s1);flex-shrink:0;}
+.sb-unm{font-weight:700;font-size:.83rem;color:var(--text);}
+.sb-uro{font-size:.68rem;font-weight:600;margin-top:1px;}
+.xp-row{display:flex;justify-content:space-between;font-size:.65rem;color:var(--muted);margin-bottom:4px;}
+.xp-tr{height:5px;background:var(--border);border-radius:3px;}
+.xp-fl{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width 1s;}
+.sb-streak{margin:9px 11px;background:linear-gradient(135deg,var(--yellow-lt),#fff3bf);border:1.5px solid #ffe066;border-radius:var(--r);padding:11px;text-align:center;}
+.str-n{font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem;font-weight:800;color:var(--orange);}
+.str-l{font-size:.67rem;color:var(--muted);}
+
+/* Main content */
+.main-wrap{margin-left:248px;flex:1;padding:24px 26px;background:var(--bg);min-height:100vh;overflow-x:hidden;}
+.m-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+.m-topbar h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.45rem;font-weight:800;letter-spacing:-.5px;color:var(--text);}
+.m-topbar p{font-size:.81rem;color:var(--muted);margin-top:2px;}
+.tb-r{display:flex;gap:9px;align-items:center;}
+.srch{background:white;border:1.5px solid var(--border);border-radius:9px;padding:7px 12px;display:flex;align-items:center;gap:7px;transition:all .2s;}
+.srch:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,91,219,.1);}
+.srch input{border:none;outline:none;font-size:.82rem;color:var(--text);background:transparent;width:148px;font-family:'Plus Jakarta Sans',sans-serif;}
+.srch span{color:var(--muted2);font-size:.88rem;}
+.notif-btn{width:38px;height:38px;background:white;border:1.5px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;font-size:.92rem;transition:all .2s;}
+.notif-btn:hover{border-color:var(--blue);}
+.n-pip{position:absolute;top:7px;right:7px;width:6px;height:6px;background:var(--red);border-radius:50%;border:1.5px solid white;}
+.action-btn{background:linear-gradient(135deg,var(--blue),var(--violet));color:white;border:none;padding:8px 18px;border-radius:8px;font-size:.82rem;font-weight:700;transition:all .22s;box-shadow:0 3px 10px rgba(59,91,219,.25);}
+.action-btn:hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(59,91,219,.38);}
+
+/* KPI cards */
+.kpi4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px;}
+.kpi6{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin-bottom:18px;}
+.kpi-c{background:white;border:1.5px solid var(--border);border-radius:var(--r);padding:15px 17px;transition:all .22s;position:relative;overflow:hidden;cursor:default;}
+.kpi-c:hover{transform:translateY(-2px);box-shadow:var(--s2);}
+.kpi-c::after{content:'';position:absolute;top:-15px;right:-15px;width:70px;height:70px;border-radius:50%;opacity:.06;}
+.kc-b::after{background:#3b5bdb;} .kc-g::after{background:#2f9e44;} .kc-v::after{background:#7950f2;}
+.kc-o::after{background:#e67700;} .kc-c::after{background:#1098ad;} .kc-p::after{background:#c2255c;}
+.kpi-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;}
+.kpi-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+.ki-b{background:var(--blue-lt);} .ki-g{background:var(--green-lt);} .ki-v{background:#f3f0ff;}
+.ki-o{background:var(--orange-lt);} .ki-c{background:var(--teal-lt);} .ki-p{background:var(--pink-lt);}
+.kpi-chg{font-size:.67rem;font-weight:700;padding:2px 7px;border-radius:5px;}
+.up{background:var(--green-lt);color:var(--green);} .dn{background:var(--red-lt);color:var(--red);}
+.kpi-val{font-family:'Bricolage Grotesque',sans-serif;font-size:1.75rem;font-weight:800;line-height:1;margin-bottom:4px;color:var(--text);}
+.kpi-val-sm{font-size:1.35rem;}
+.kpi-lbl{font-size:.7rem;color:var(--muted);font-weight:500;}
+
+/* Cards */
+.card{background:white;border:1.5px solid var(--border);border-radius:var(--r3);overflow:hidden;}
+.card-hd{padding:14px 18px;border-bottom:1.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.card-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.9rem;color:var(--text);}
+.card-act{font-size:.73rem;color:var(--blue);font-weight:600;cursor:pointer;}
+.card-act:hover{text-decoration:underline;}
+.bdg{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:5px;font-size:.68rem;font-weight:700;}
+.b-b{background:var(--blue-lt);color:var(--blue);} .b-g{background:var(--green-lt);color:var(--green);}
+.b-r{background:var(--red-lt);color:var(--red);} .b-o{background:var(--orange-lt);color:var(--orange);}
+.b-v{background:#f3f0ff;color:var(--violet);} .b-gr{background:var(--bg);color:var(--muted);}
+.b-t{background:var(--teal-lt);color:var(--teal);} .b-y{background:var(--yellow-lt);color:var(--yellow);}
+/* Progress */
+.pt{height:5px;background:var(--bg);border-radius:3px;}
+.pf{height:100%;border-radius:3px;transition:width 1.2s ease;}
+/* Layouts */
+.two-col{display:grid;grid-template-columns:1fr 305px;gap:16px;}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+
+/* ── Buttons ── */
+.btn-p{background:linear-gradient(135deg,var(--blue),var(--violet));color:white;border:none;padding:10px 22px;border-radius:9px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.86rem;font-weight:700;cursor:pointer;transition:all .22s;box-shadow:0 4px 12px rgba(59,91,219,.25);}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(59,91,219,.38);}
+.btn-o{background:white;color:var(--text2);border:1.5px solid var(--border2);padding:10px 22px;border-radius:9px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.86rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-o:hover{border-color:var(--blue);color:var(--blue);}
+
+/* ══════════════════════════════════
+   COURSE & MODULE CONTENT STYLES
+══════════════════════════════════ */
+.lc-content h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.02rem;margin:18px 0 9px;color:var(--text);border-bottom:1.5px solid var(--border);padding-bottom:6px;}
+.lc-content h3:first-child{margin-top:0;}
+.lc-content p{font-size:.88rem;line-height:1.8;color:var(--text2);margin-bottom:12px;}
+.lc-content ul,.lc-content ol{padding-left:20px;margin-bottom:12px;}
+.lc-content li{font-size:.86rem;line-height:1.75;color:var(--text2);margin-bottom:3px;}
+.lc-content strong{color:var(--text);font-weight:700;}
+.formula{background:linear-gradient(135deg,var(--blue-lt),#f3f0ff);border:1.5px solid var(--blue-md);border-radius:10px;padding:14px 18px;margin:12px 0;font-family:monospace;font-size:.92rem;color:var(--blue);font-weight:600;white-space:pre-line;line-height:1.85;}
+.tip-box{background:var(--green-lt);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:11px 15px;margin:11px 0;font-size:.84rem;color:var(--text2);}
+.warn-box{background:var(--orange-lt);border-left:3px solid var(--orange);border-radius:0 8px 8px 0;padding:11px 15px;margin:11px 0;font-size:.84rem;color:var(--text2);}
+.ex-box{background:#f3f0ff;border:1.5px solid #d0bfff;border-radius:10px;padding:14px;margin:11px 0;}
+.ex-box .ex-lbl{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--violet);margin-bottom:7px;}
+.ex-box p{font-size:.84rem;margin-bottom:0;}
+.code-block{background:#1e2d50;border-radius:10px;padding:16px;margin:12px 0;font-family:monospace;font-size:.85rem;color:#e2f0ff;line-height:1.7;overflow-x:auto;white-space:pre;}
+.code-block .kw{color:#74c0fc;} .code-block .str{color:#b2f2bb;} .code-block .cm{color:#5a6e95;}
+.complexity-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.82rem;}
+.complexity-table th{background:var(--blue-lt);color:var(--blue);padding:8px 12px;text-align:left;font-weight:700;border:1px solid var(--blue-md);}
+.complexity-table td{padding:8px 12px;border:1px solid var(--border);color:var(--text2);}
+.complexity-table tr:nth-child(even) td{background:var(--bg);}
+
+/* ══════════════════════════════════
+   QUIZZES
+══════════════════════════════════ */
+.quiz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.qz-card{background:white;border:1.5px solid var(--border);border-radius:var(--r3);padding:20px;cursor:pointer;transition:all .28s;}
+.qz-card:hover{transform:translateY(-3px);box-shadow:var(--s3);border-color:var(--blue);}
+.qz-stripe{height:3px;border-radius:2px;margin-bottom:14px;}
+.qz-icon{font-size:1.7rem;margin-bottom:9px;}
+.qz-subj{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.qz-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.91rem;margin-bottom:5px;color:var(--text);}
+.qz-meta{font-size:.71rem;color:var(--muted);margin-bottom:11px;}
+.qz-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+.qz-tag{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-size:.66rem;color:var(--muted);}
+.qz-start{background:var(--blue-lt);border:1.5px solid var(--blue-md);border-radius:7px;padding:8px;text-align:center;font-weight:700;font-size:.79rem;color:var(--blue);transition:all .2s;}
+.qz-card:hover .qz-start{background:var(--blue);color:white;border-color:var(--blue);}
+/* Active quiz */
+.quiz-wrap{max-width:660px;margin:0 auto;}
+.q-prog-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.q-prog-bar{flex:1;height:6px;background:var(--bg);border-radius:3px;}
+.q-prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width .5s ease;}
+.q-cnt{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.83rem;color:var(--blue);white-space:nowrap;}
+.q-timer{background:var(--yellow-lt);border:1.5px solid #ffe066;border-radius:7px;padding:4px 11px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.82rem;color:var(--orange);white-space:nowrap;}
+.q-box{background:white;border:1.5px solid var(--border);border-radius:var(--r3);padding:26px;margin-bottom:15px;box-shadow:var(--s1);}
+.q-subj-tag{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;}
+.q-num{font-size:.69rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.q-txt{font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;font-weight:700;line-height:1.42;margin-bottom:20px;color:var(--text);}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:.87rem;font-weight:500;text-align:left;width:100%;transition:all .17s;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;}
+.opt:hover:not(.dis){border-color:var(--blue);background:var(--blue-lt);}
+.opt.sel{border-color:var(--blue);background:var(--blue-lt);}
+.opt.cor{border-color:var(--green);background:var(--green-lt);}
+.opt.wrg{border-color:var(--red);background:var(--red-lt);}
+.opt.dis{cursor:not-allowed;}
+.opt-l{width:27px;height:27px;border-radius:7px;background:white;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.77rem;flex-shrink:0;transition:all .17s;}
+.opt.sel .opt-l{background:var(--blue);color:white;border-color:var(--blue);}
+.opt.cor .opt-l{background:var(--green);color:white;border-color:var(--green);}
+.opt.wrg .opt-l{background:var(--red);color:white;border-color:var(--red);}
+.exp-blk{margin-top:12px;background:var(--green-lt);border:1.5px solid var(--green-md);border-radius:9px;padding:12px;display:none;}
+.exp-blk.show{display:block;}
+.exp-lbl{font-size:.66rem;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.exp-txt{font-size:.82rem;color:var(--text2);line-height:1.58;}
+.q-foot{display:flex;justify-content:space-between;align-items:center;}
+.hint-btn{background:#f3f0ff;border:1.5px solid #d0bfff;border-radius:8px;padding:8px 14px;font-size:.77rem;font-weight:700;color:var(--violet);cursor:pointer;transition:all .2s;}
+.hint-btn:hover{background:#e5dbff;}
+.next-btn{background:linear-gradient(135deg,var(--blue),var(--violet));color:white;border:none;padding:10px 22px;border-radius:8px;font-size:.87rem;font-weight:700;cursor:pointer;transition:all .22s;opacity:.35;pointer-events:none;}
+.next-btn.on{opacity:1;pointer-events:auto;}
+.next-btn.on:hover{transform:translateY(-1px);box-shadow:0 5px 15px rgba(59,91,219,.38);}
+/* Results */
+.res-ring{width:138px;height:138px;border-radius:50%;background:white;border:5px solid var(--bg);margin:0 auto 17px;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:var(--s2);}
+.res-pct{font-family:'Bricolage Grotesque',sans-serif;font-size:2.6rem;font-weight:800;color:var(--blue);}
+.res-lbl-sm{font-size:.71rem;color:var(--muted);}
+
+/* ══════════════════════════════════
+   REFERENCE NOTES
+══════════════════════════════════ */
+.notes-layout{display:grid;grid-template-columns:225px 1fr;gap:16px;}
+.notes-sb{background:white;border:1.5px solid var(--border);border-radius:var(--r3);overflow:hidden;height:fit-content;}
+.ns-subj-hd{padding:11px 14px;background:var(--bg);border-bottom:1px solid var(--border);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted2);}
+.ns-item{padding:8px 14px;border-bottom:1px solid var(--border);cursor:pointer;font-size:.8rem;font-weight:500;color:var(--muted);transition:all .15s;}
+.ns-item:hover{background:var(--bg);color:var(--text);}
+.ns-item.on{background:var(--blue-lt);color:var(--blue);font-weight:700;border-right:2px solid var(--blue);}
+.note-view{background:white;border:1.5px solid var(--border);border-radius:var(--r3);padding:28px;}
+.note-view h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.35rem;font-weight:800;margin-bottom:5px;color:var(--text);}
+.nv-meta{font-size:.74rem;color:var(--muted);margin-bottom:20px;display:flex;gap:12px;}
+
+/* ══════════════════════════════════
+   AI ASSISTANT
+══════════════════════════════════ */
+.ai-layout{display:grid;grid-template-columns:210px 1fr;gap:16px;}
+.ai-topics-panel{background:white;border:1.5px solid var(--border);border-radius:var(--r3);overflow:hidden;height:fit-content;}
+.ai-topic-item{padding:9px 13px;border-bottom:1px solid var(--border);cursor:pointer;font-size:.8rem;font-weight:500;color:var(--muted);transition:all .15s;display:flex;align-items:center;gap:7px;}
+.ai-topic-item:hover{background:var(--bg);color:var(--text);}
+.ai-topic-item.on{background:var(--blue-lt);color:var(--blue);font-weight:700;}
+.ai-chat-panel{background:white;border:1.5px solid var(--border);border-radius:var(--r3);display:flex;flex-direction:column;}
+.ai-chat-hd{padding:13px 17px;border-bottom:1.5px solid var(--border);display:flex;align-items:center;gap:10px;}
+.ai-av{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--violet));display:flex;align-items:center;justify-content:center;font-size:.87rem;flex-shrink:0;}
+.ai-nm{font-weight:700;font-size:.86rem;color:var(--text);}
+.ai-status{font-size:.68rem;color:var(--green);display:flex;align-items:center;gap:4px;}
+.ai-status::before{content:'';width:5px;height:5px;background:var(--green);border-radius:50%;}
+.ai-msgs{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:11px;min-height:300px;max-height:420px;}
+.msg{display:flex;gap:8px;animation:fadeUp .3s ease;}
+.msg.user{flex-direction:row-reverse;}
+.msg-av{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;margin-top:2px;}
+.msg-av-ai{background:linear-gradient(135deg,var(--blue),var(--violet));}
+.msg-av-u{background:var(--bg);}
+.msg-bubble{max-width:72%;padding:10px 13px;border-radius:11px;font-size:.83rem;line-height:1.62;}
+.bubble-ai{background:var(--bg);border:1px solid var(--border);border-radius:3px 11px 11px 11px;color:var(--text2);white-space:pre-wrap;}
+.bubble-u{background:linear-gradient(135deg,var(--blue),var(--violet));color:white;border-radius:11px 3px 11px 11px;}
+.typing-dots{display:flex;gap:4px;padding:10px 13px;background:var(--bg);border:1px solid var(--border);border-radius:3px 11px 11px 11px;width:fit-content;}
+.typing-dots span{width:6px;height:6px;background:var(--muted2);border-radius:50%;animation:blink 1.2s infinite;}
+.typing-dots span:nth-child(2){animation-delay:.2s;}
+.typing-dots span:nth-child(3){animation-delay:.4s;}
+.ai-sugs{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 9px;}
+.ai-sug{background:var(--blue-lt);border:1px solid var(--blue-md);border-radius:6px;padding:3px 9px;font-size:.69rem;font-weight:600;color:var(--blue);cursor:pointer;transition:all .2s;}
+.ai-sug:hover{background:var(--blue-md);}
+.ai-inp-row{padding:11px 13px;border-top:1.5px solid var(--border);display:flex;gap:8px;align-items:flex-end;}
+.ai-inp{flex:1;border:1.5px solid var(--border);border-radius:9px;padding:9px 12px;font-size:.84rem;resize:none;outline:none;max-height:100px;overflow-y:auto;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);line-height:1.5;color:var(--text);}
+.ai-inp:focus{border-color:var(--blue);background:white;}
+.ai-send{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--violet));color:white;border:none;border-radius:8px;font-size:.87rem;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.ai-send:hover{transform:scale(1.07);}
+
+/* ══════════════════════════════════
+   TEACHER / ADMIN
+══════════════════════════════════ */
+.stu-tbl{width:100%;border-collapse:collapse;}
+.stu-tbl th{padding:9px 14px;text-align:left;font-size:.65rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;border-bottom:1.5px solid var(--border);background:var(--bg);}
+.stu-tbl td{padding:11px 14px;font-size:.81rem;border-bottom:1px solid var(--border);vertical-align:middle;}
+.stu-tbl tr:last-child td{border-bottom:none;}
+.stu-tbl tbody tr:hover td{background:var(--bg);}
+.al-strip{border-radius:9px;padding:11px;margin:0 13px 8px;display:flex;gap:9px;}
+.al-h{background:var(--red-lt);border:1px solid #ffc9c9;}
+.al-m{background:var(--orange-lt);border:1px solid #ffd8a8;}
+.al-l{background:var(--green-lt);border:1px solid var(--green-md);}
+.hm-cell{width:36px;height:15px;border-radius:2px;cursor:pointer;transition:transform .12s;}
+.hm-cell:hover{transform:scale(1.3);}
+.fn-bar{height:22px;border-radius:5px;display:flex;align-items:center;padding:0 8px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.72rem;color:white;}
+.lev-row{display:flex;gap:8px;align-items:flex-start;padding:7px 13px;border-bottom:1px solid var(--border);transition:all .15s;}
+.lev-row:hover{background:var(--bg);}
+.lev-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+
+/* ══════════════════════════════════
+   NOTIFICATION OVERLAY
+══════════════════════════════════ */
+.notif-ov{position:fixed;top:0;right:-365px;width:348px;height:100vh;background:white;border-left:1.5px solid var(--border);z-index:500;transition:right .3s ease;padding:20px;overflow-y:auto;box-shadow:-6px 0 30px rgba(11,20,55,.09);}
+.notif-ov.open{right:0;}
+.notif-ov-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;}
+.notif-x{width:26px;height:26px;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.82rem;color:var(--muted);transition:all .2s;}
+.notif-x:hover{background:var(--border);}
+.notif-it{background:var(--bg);border:1.5px solid var(--border);border-radius:9px;padding:11px;margin-bottom:8px;}
+.notif-it.unr{border-color:var(--blue-md);background:var(--blue-lt);}
+
+/* Course cards */
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;}
+.cc{background:white;border:1.5px solid var(--border);border-radius:var(--r3);overflow:hidden;cursor:pointer;transition:all .28s;}
+.cc:hover{transform:translateY(-4px);box-shadow:var(--s3);}
+.cc-top{height:96px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative;}
+.cc-body{padding:14px;}
+.cc-subj-tag{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.cc-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.96rem;margin-bottom:5px;color:var(--text);}
+.cc-desc{font-size:.77rem;color:var(--muted);line-height:1.55;margin-bottom:10px;}
+.cc-foot{padding:11px 14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+
+/* Module items */
+.mod-item{background:white;border:1.5px solid var(--border);border-radius:var(--r);padding:14px 17px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s;margin-bottom:8px;}
+.mod-item:hover{border-color:var(--blue);box-shadow:var(--s1);}
+.mod-item.done{border-color:var(--green-md);background:var(--green-lt);}
+.mod-item.active-mod{border-color:var(--blue-md);background:var(--blue-lt);}
+.mod-num{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.82rem;flex-shrink:0;color:white;}
+
+/* Lesson */
+.lesson-layout{display:grid;grid-template-columns:1fr 292px;gap:16px;}
+.lesson-body{background:white;border:1.5px solid var(--border);border-radius:var(--r3);padding:26px;}
+.lesson-h1{font-family:'Bricolage Grotesque',sans-serif;font-size:1.42rem;font-weight:800;margin-bottom:16px;line-height:1.3;color:var(--text);}
+.lesson-nav{display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid var(--border);margin-top:18px;}
+.l-nav-btn{padding:8px 18px;border-radius:8px;font-size:.82rem;font-weight:700;cursor:pointer;border:1.5px solid var(--border);color:var(--text2);background:white;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.l-nav-btn:hover{border-color:var(--blue);color:var(--blue);}
+.l-nav-btn.primary{background:linear-gradient(135deg,var(--blue),var(--violet));color:white;border-color:transparent;}
+.l-nav-btn.primary:hover{box-shadow:0 4px 12px rgba(59,91,219,.3);}
+.l-nav-btn:disabled{opacity:.4;cursor:not-allowed;}
+/* Notes sidebar in lesson */
+.note-sidebar-panel{display:flex;flex-direction:column;gap:14px;}
+.notes-sticky-list{padding:10px 12px;display:flex;flex-direction:column;gap:7px;max-height:230px;overflow-y:auto;}
+.sticky-note{background:var(--yellow-lt);border:1.5px solid #ffe066;border-radius:7px;padding:9px 10px;font-size:.77rem;line-height:1.5;color:var(--text2);position:relative;}
+.sticky-del{position:absolute;top:4px;right:6px;font-size:.68rem;color:var(--muted);cursor:pointer;opacity:0;transition:opacity .2s;}
+.sticky-note:hover .sticky-del{opacity:1;}
+.notes-add-area{padding:10px 12px;border-top:1px solid var(--border);}
+.notes-add-area textarea{width:100%;border:1.5px solid var(--border);border-radius:7px;padding:8px 9px;font-size:.76rem;resize:none;outline:none;min-height:58px;background:var(--bg);font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);}
+.notes-add-area textarea:focus{border-color:var(--blue);}
+.add-note-btn{width:100%;background:var(--yellow);color:white;border:none;padding:7px;border-radius:7px;font-size:.76rem;font-weight:700;cursor:pointer;margin-top:6px;font-family:'Plus Jakarta Sans',sans-serif;}
+/* Quick AI in lesson */
+.quick-ai-panel{padding:12px;}
+.quick-ai-reply{min-height:58px;font-size:.78rem;color:var(--muted);margin-bottom:9px;line-height:1.6;max-height:140px;overflow-y:auto;}
+.quick-ai-reply.has-reply{color:var(--text2);background:var(--bg);border-radius:8px;padding:9px;}
+.quick-ai-inp-row{display:flex;gap:7px;}
+.quick-ai-inp{flex:1;border:1.5px solid var(--border);border-radius:7px;padding:7px 9px;font-size:.77rem;outline:none;background:var(--bg);font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);}
+.quick-ai-inp:focus{border-color:var(--blue);}
+.quick-ai-send{background:linear-gradient(135deg,var(--blue),var(--violet));color:white;border:none;border-radius:7px;padding:7px 12px;font-size:.77rem;font-weight:700;cursor:pointer;}
+.ai-quick-sugs{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;}
+.ai-qs{background:var(--blue-lt);border:1px solid var(--blue-md);border-radius:5px;padding:3px 7px;font-size:.67rem;font-weight:600;color:var(--blue);cursor:pointer;}
+/* AI Code blocks in chat */
+.ai-code-block{background:#1e2433;color:#e2e8f5;border-radius:9px;padding:13px 16px;font-family:'Courier New',monospace;font-size:.8rem;line-height:1.65;margin:8px 0;overflow-x:auto;white-space:pre;position:relative;}
+.ai-code-lang{display:inline-block;background:rgba(59,91,219,.4);color:#74c0fc;font-size:.64rem;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:7px;font-family:'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.5px;}
+.ai-inline-code{background:rgba(59,91,219,.1);color:var(--blue);border:1px solid rgba(59,91,219,.2);border-radius:4px;padding:1px 5px;font-family:'Courier New',monospace;font-size:.83em;}
+.bubble-ai ul{padding-left:18px;margin:6px 0;}
+.bubble-ai li{margin:3px 0;font-size:.83rem;}
+
+/* Analytics */
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;}
+.ach-card{background:white;border:1.5px solid var(--border);border-radius:var(--r3);padding:18px;text-align:center;transition:all .25s;cursor:pointer;}
+.ach-card:hover{transform:translateY(-3px);box-shadow:var(--s2);}
+.ach-card.locked{opacity:.5;}
+</style>
+</head>
+<body>
+
+<!-- ══ BACKGROUND DECORATIONS ══ -->
+<div id="pg-landing" class="pg on">
+<div class="l-page">
+  <div class="l-grid"></div>
+  <div class="l-blob1"></div><div class="l-blob2"></div><div class="l-blob3"></div>
+
+  <!-- NAV -->
+  <nav class="l-nav">
+    <div class="l-logo">
+      <div class="l-logo-mark">A</div>
+      <div class="l-logo-text">Adapt<span>IQ</span></div>
+    </div>
+    <div class="l-nav-links">
+      <a onclick="scrollTo(0,600)">Features</a>
+      <a onclick="scrollTo(0,1200)">Subjects</a>
+      <a onclick="nav('pg-landing')">About</a>
+    </div>
+    <div class="l-nav-btns">
+      <button class="btn-ghost-wh" onclick="showAuth('login')">Sign In</button>
+      <button class="btn-blue" onclick="showAuth('register')">Get Started Free</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="fu">
+      <div class="hero-tag"><div class="hero-dot"></div>AI-Powered Adaptive Learning</div>
+      <h1 class="ht">Master Every<br/><span class="g1">Language</span> with<br/><span class="g2">AI Intelligence</span></h1>
+      <p class="h-sub">AdaptIQ combines real programming curriculum with Claude AI to deliver personalized coding paths, real-time code tutoring, and intelligent assessments — from beginner to advanced developer.</p>
+      <div class="h-acts">
+        <button class="btn-hero btn-hero-blue" onclick="showAuth('register')">🎓 Start Learning Free</button>
+        <button class="btn-hero btn-hero-wh" onclick="loginAs('admin')">📊 View Admin Demo</button>
+      </div>
+      <div class="h-stats">
+        <div><div class="hs-n">12K+</div><div class="hs-l">Students</div></div>
+        <div><div class="hs-n">94%</div><div class="hs-l">Completion</div></div>
+        <div><div class="hs-n">3.2×</div><div class="hs-l">Faster Learning</div></div>
+        <div><div class="hs-n">4.9★</div><div class="hs-l">Rating</div></div>
+      </div>
+    </div>
+
+    <!-- AUTH CARD -->
+    <div class="auth-card" id="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab on" id="tab-login" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="form-login">
+        <div class="auth-title">Welcome back 👋</div>
+        <div class="auth-sub">Sign in to continue your learning journey</div>
+        <div class="err-msg" id="login-err"></div>
+        <div class="ff"><label>Email Address</label><input type="email" id="li-email" placeholder="student@school.edu" value="alex@adaptiq.edu"/></div>
+        <div class="ff"><label>Password</label><input type="password" id="li-pass" placeholder="••••••••" value="password123"/></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--muted);cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--blue);"/> Remember me</label>
+          <span style="font-size:.75rem;color:var(--blue);cursor:pointer;font-weight:600;">Forgot password?</span>
+        </div>
+        <button class="submit-btn" onclick="handleLogin()">Sign In to AdaptIQ →</button>
+        <div class="auth-divider">Quick demo access</div>
+        <div class="quick-access">
+          <div class="qa-chip" onclick="loginAs('student')">🎓 Student</div>
+          <div class="qa-chip" onclick="loginAs('teacher')">👩‍🏫 Teacher</div>
+          <div class="qa-chip" onclick="loginAs('admin')">🛡️ Admin</div>
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="form-register" style="display:none;">
+        <div class="auth-title">Create Account 🚀</div>
+        <div class="auth-sub">Join 12,000+ learners on AdaptIQ</div>
+        <div class="err-msg" id="reg-err"></div>
+        <div class="suc-msg" id="reg-suc"></div>
+        <div class="ff-row">
+          <div class="ff"><label>First Name</label><input type="text" id="r-fn" placeholder="Alex"/></div>
+          <div class="ff"><label>Last Name</label><input type="text" id="r-ln" placeholder="Johnson"/></div>
+        </div>
+        <div class="ff"><label>Email Address</label><input type="email" id="r-em" placeholder="you@email.com"/></div>
+        <div class="ff">
+          <label>Role</label>
+          <select id="r-role" style="width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:.88rem;color:var(--text);background:var(--bg);outline:none;">
+            <option value="student">🎓 Student</option>
+            <option value="teacher">👩‍🏫 Teacher</option>
+            <option value="admin">🛡️ Administrator</option>
+          </select>
+        </div>
+        <div class="ff-row">
+          <div class="ff"><label>Password</label><input type="password" id="r-pw" placeholder="Min 8 chars"/></div>
+          <div class="ff"><label>Confirm Password</label><input type="password" id="r-pw2" placeholder="Repeat"/></div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:flex;align-items:flex-start;gap:7px;font-size:.76rem;color:var(--muted);cursor:pointer;"><input type="checkbox" id="r-terms" style="accent-color:var(--blue);margin-top:1px;"/> I agree to the <span style="color:var(--blue);font-weight:600;">Terms of Service</span> and <span style="color:var(--blue);font-weight:600;">Privacy Policy</span></label>
+        </div>
+        <button class="submit-btn" onclick="handleRegister()">Create My Account →</button>
+        <div class="auth-divider">or continue as demo</div>
+        <div class="quick-access">
+          <div class="qa-chip" onclick="loginAs('student')">🎓 Student</div>
+          <div class="qa-chip" onclick="loginAs('teacher')">👩‍🏫 Teacher</div>
+          <div class="qa-chip" onclick="loginAs('admin')">🛡️ Admin</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="feat-sec">
+    <div class="feat-inner">
+      <div class="eyebrow">✦ What's inside AdaptIQ</div>
+      <div class="sec-h">Everything to learn smarter, not harder</div>
+      <p class="sec-p">Python, JavaScript, Java, C++, DSA & algorithms — with AI tutoring, adaptive quizzes and deep analytics.</p>
+      <div class="feat-grid">
+        <div class="feat-c fu d1"><div class="feat-ic" style="background:rgba(59,91,219,.15);">🎯</div><div class="feat-nm">Adaptive AI Paths</div><div class="feat-ds">Claude AI analyzes your coding performance and dynamically adjusts difficulty and language recommendations.</div></div>
+        <div class="feat-c fu d2"><div class="feat-ic" style="background:rgba(16,152,173,.12);">💻</div><div class="feat-nm">7 Languages</div><div class="feat-ds">Python, JavaScript, Java, C++, TypeScript, DSA, Web Dev — all with real interactive lesson content.</div></div>
+        <div class="feat-c fu d3"><div class="feat-ic" style="background:rgba(121,80,242,.12);">🤖</div><div class="feat-nm">Live AI Code Tutor</div><div class="feat-ds">Ask Claude to debug, explain, or optimize your code — get step-by-step explanations and worked examples.</div></div>
+        <div class="feat-c fu d4"><div class="feat-ic" style="background:rgba(47,158,68,.12);">🧩</div><div class="feat-nm">Smart Code Quizzes</div><div class="feat-ds">Language-specific quizzes with real code snippets, AI explanations, and performance breakdown.</div></div>
+        <div class="feat-c fu d5"><div class="feat-ic" style="background:rgba(230,119,0,.12);">📊</div><div class="feat-nm">Deep Analytics</div><div class="feat-ds">Language skill radars, code complexity heatmaps, and AI-generated developer insight reports.</div></div>
+        <div class="feat-c fu d1"><div class="feat-ic" style="background:rgba(194,37,92,.12);">🏆</div><div class="feat-nm">Achievements</div><div class="feat-ds">Earn XP, badges, and rise through the leaderboard as you master each programming language.</div></div>
+        <div class="feat-c fu d2"><div class="feat-ic" style="background:rgba(16,152,173,.12);">📝</div><div class="feat-nm">Reference Notes</div><div class="feat-ds">Comprehensive syntax guides, code snippets, complexity tables, and language cheat sheets.</div></div>
+        <div class="feat-c fu d3"><div class="feat-ic" style="background:rgba(59,91,219,.12);">👩‍🏫</div><div class="feat-nm">Teacher Tools</div><div class="feat-ds">AI code review alerts, class analytics, quiz builder, and automated student progress tracking.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="l-foot">
+    <div class="lf-logo">Adapt<span>IQ</span></div>
+    <div class="lf-links">
+      <a onclick="loginAs('student')">🎓 Student</a>
+      <a onclick="loginAs('teacher')">👩‍🏫 Teacher</a>
+      <a onclick="loginAs('admin')">🛡️ Admin</a>
+      <a>Privacy</a><a>Terms</a><a>Support</a>
+    </div>
+    <div class="lf-copy">© 2025 AdaptIQ. AI-Powered Adaptive Learning. All rights reserved.</div>
+  </div>
+</div>
+</div><!-- end landing -->
+
+<!-- ══════════════════════════════════════
+     STUDENT APP
+══════════════════════════════════════ -->
+<div id="app-student" class="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sb-student">
+    <div class="sb-top">
+      <div class="sb-logo-mark">A</div>
+      <div class="sb-logo-text">Adapt<span>IQ</span></div>
+    </div>
+    <div class="sb-user" id="sb-user-info">
+      <div class="sb-u-row">
+        <div class="sb-av" id="sb-av">🧑‍💻</div>
+        <div><div class="sb-unm" id="sb-name">Alex Johnson</div><div class="sb-uro" style="color:var(--blue);">⚡ Level 8 · Rising Star</div></div>
+      </div>
+      <div class="xp-row"><span>3,450 XP</span><span>4,000 XP</span></div>
+      <div class="xp-tr"><div class="xp-fl" style="width:86%;"></div></div>
+    </div>
+    <div class="sb-sec">Main</div>
+    <div class="sb-item on" id="ni-dashboard" onclick="showView('dashboard')"><span class="ico">🏠</span> Dashboard</div>
+    <div class="sb-item" id="ni-courses" onclick="showView('courses')"><span class="ico">📚</span> My Courses</div>
+    <div class="sb-item" id="ni-quizzes" onclick="showView('quizzes');resetQuiz()"><span class="ico">🧩</span> Quizzes <span class="sb-badge">6</span></div>
+    <div class="sb-item" id="ni-notes" onclick="showView('notes')"><span class="ico">📝</span> Reference Notes</div>
+    <div class="sb-item" id="ni-ai-assistant" onclick="showView('ai-assistant')"><span class="ico">🤖</span> AI Assistant <span class="sb-dot"></span></div>
+    <div class="sb-sec">Insights</div>
+    <div class="sb-item" id="ni-analytics" onclick="showView('analytics')"><span class="ico">📈</span> Analytics</div>
+    <div class="sb-item" id="ni-achievements" onclick="showView('achievements')"><span class="ico">🏆</span> Achievements</div>
+    <div class="sb-item" id="ni-leaderboard" onclick="showView('leaderboard')"><span class="ico">👥</span> Leaderboard</div>
+    <div class="sb-sec">Account</div>
+    <div class="sb-item" onclick="logout()"><span class="ico">🚪</span> Logout</div>
+    <div class="sb-streak"><div class="str-n">🔥 7</div><div class="str-l">Day Streak — Keep going!</div></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-wrap" id="main-student">
+    <!-- views injected by JS -->
+  </div>
+</div><!-- end student app -->
+
+<!-- ══ TEACHER APP ══ -->
+<div id="app-teacher" class="app">
+  <div class="sidebar">
+    <div class="sb-top"><div class="sb-logo-mark">A</div><div class="sb-logo-text">Adapt<span>IQ</span></div></div>
+    <div class="sb-user" style="background:linear-gradient(135deg,var(--teal-lt),#e3fafc);border-color:#99e9f2;">
+      <div class="sb-u-row"><div class="sb-av">👩‍🏫</div><div><div class="sb-unm">Dr. Sarah Mitchell</div><div class="sb-uro" style="color:var(--teal);">Computer Science · 6 Courses</div></div></div>
+    </div>
+    <div class="sb-sec">Teaching</div>
+    <div class="sb-item on"><span class="ico">🏠</span> Dashboard</div>
+    <div class="sb-item"><span class="ico">👥</span> My Students</div>
+    <div class="sb-item"><span class="ico">📚</span> My Courses</div>
+    <div class="sb-item"><span class="ico">🧩</span> Quiz Builder</div>
+    <div class="sb-sec">Analysis</div>
+    <div class="sb-item"><span class="ico">📊</span> Class Analytics</div>
+    <div class="sb-item"><span class="ico">🤖</span> AI Insights</div>
+    <div class="sb-sec">Account</div>
+    <div class="sb-item" onclick="logout()"><span class="ico">🚪</span> Logout</div>
+  </div>
+  <div class="main-wrap" id="main-teacher"></div>
+</div>
+
+<!-- ══ ADMIN APP ══ -->
+<div id="app-admin" class="app">
+  <div class="sidebar">
+    <div class="sb-top"><div class="sb-logo-mark">A</div><div class="sb-logo-text">Adapt<span>IQ</span></div></div>
+    <div class="sb-user" style="background:linear-gradient(135deg,#f3f0ff,#e5dbff);border-color:#b197fc;">
+      <div class="sb-u-row"><div class="sb-av">🛡️</div><div><div class="sb-unm">Principal Roberts</div><div class="sb-uro" style="color:var(--violet);">Administrator</div></div></div>
+      <div style="display:flex;gap:12px;padding-top:9px;border-top:1px solid rgba(121,80,242,.12);margin-top:7px;">
+        <div><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.92rem;color:var(--blue);">12.8K</div><div style="font-size:.61rem;color:var(--muted);">Students</div></div>
+        <div><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.92rem;color:var(--blue);">284</div><div style="font-size:.61rem;color:var(--muted);">Teachers</div></div>
+        <div><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.92rem;color:var(--blue);">48</div><div style="font-size:.61rem;color:var(--muted);">Courses</div></div>
+      </div>
+    </div>
+    <div class="sb-sec">Platform</div>
+    <div class="sb-item on"><span class="ico">📊</span> Overview</div>
+    <div class="sb-item"><span class="ico">👥</span> Users</div>
+    <div class="sb-item"><span class="ico">📚</span> Courses</div>
+    <div class="sb-item"><span class="ico">🧩</span> Assessments</div>
+    <div class="sb-sec">Analytics</div>
+    <div class="sb-item"><span class="ico">🤖</span> AI Engine</div>
+    <div class="sb-item"><span class="ico">📈</span> Performance</div>
+    <div class="sb-sec">System</div>
+    <div class="sb-item"><span class="ico">⚙️</span> Settings</div>
+    <div class="sb-item" onclick="logout()"><span class="ico">🚪</span> Logout</div>
+    <div class="sys-health" style="margin:10px 11px;">
+      <div class="sh-title">● System Health</div>
+      <div class="sh-item"><span>API Server</span><span style="color:var(--green);">Online</span></div>
+      <div class="sh-item"><span>AI (Claude)</span><span style="color:var(--green);">Online</span></div>
+      <div class="sh-item"><span>Database</span><span style="color:var(--green);">Online</span></div>
+      <div class="sh-item"><span>Uptime</span><span style="color:var(--green);">99.9%</span></div>
+    </div>
+  </div>
+  <div class="main-wrap" id="main-admin"></div>
+</div>
+
+<!-- NOTIFICATION OVERLAY -->
+<div class="notif-ov" id="notif-panel">
+  <div class="notif-ov-hd">
+    <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);">🔔 Notifications</span>
+    <div class="notif-x" onclick="toggleNotif()">✕</div>
+  </div>
+  <div id="notif-list"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// USER DATABASE (localStorage-backed)
+// ═══════════════════════════════════════════════════════
+const DB = {
+  users: JSON.parse(localStorage.getItem('iq_users')||'[]'),
+  session: JSON.parse(localStorage.getItem('iq_session')||'null'),
+  save(){
+    localStorage.setItem('iq_users', JSON.stringify(this.users));
+    localStorage.setItem('iq_session', JSON.stringify(this.session));
+  },
+  register(fn,ln,email,password,role){
+    if(this.users.find(u=>u.email===email)) return {ok:false,msg:'Email already registered.'};
+    const user = {id:Date.now(),fn,ln,email,password,role,created:new Date().toISOString(),
+      xp:0,level:1,streak:0,courses:{},quizScores:{}};
+    this.users.push(user);
+    this.save();
+    return {ok:true};
+  },
+  login(email,password){
+    const u = this.users.find(u=>u.email===email&&u.password===password);
+    if(!u) return {ok:false,msg:'Invalid email or password.'};
+    this.session = u;
+    this.save();
+    return {ok:true,user:u};
+  },
+  logout(){this.session=null;this.save();}
+};
+
+// Pre-seed demo accounts if not present
+if(!DB.users.find(u=>u.email==='alex@adaptiq.edu')){
+  DB.users.push({id:1,fn:'Alex',ln:'Johnson',email:'alex@adaptiq.edu',password:'password123',role:'student',xp:3450,level:8,streak:7,courses:{},quizScores:{}});
+  DB.users.push({id:2,fn:'Sarah',ln:'Mitchell',email:'teacher@adaptiq.edu',password:'teacher123',role:'teacher',xp:0,level:1,streak:0,courses:{},quizScores:{}});
+  DB.users.push({id:3,fn:'Principal',ln:'Roberts',email:'admin@adaptiq.edu',password:'admin123',role:'admin',xp:0,level:1,streak:0,courses:{},quizScores:{}});
+  DB.save();
+}
+
+let currentUser = DB.session;
+
+// ═══════════════════════════════════════════════════════
+// CURRICULUM DATA — 7 coding languages with real content
+// ═══════════════════════════════════════════════════════
+const COURSES = [
+ {id:'python',title:'Python Programming',subj:'Python',icon:'🐍',color:'#e67700',bg:'#fff9db',diff:'Beginner',enrolled:312,progress:55,score:81,
+  modules:[
+   {id:1,title:'Python Fundamentals',done:true,dur:'40 min',content:`
+    <h3>Variables & Data Types</h3>
+    <div class="code-block"><span class="cm"># Variables & Types</span>
+x = 5          <span class="cm"># int</span>
+y = 3.14       <span class="cm"># float</span>
+s = <span class="str">"hello"</span>   <span class="cm"># str</span>
+b = True       <span class="cm"># bool</span>
+L = [1,2,3]   <span class="cm"># list (mutable)</span>
+t = (1,2,3)   <span class="cm"># tuple (immutable)</span>
+d = {"k":"v"} <span class="cm"># dict</span>
+s2 = {1,2,3}  <span class="cm"># set (unique)</span></div>
+    <div class="code-block"><span class="cm"># Control Flow</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(5): print(i)
+<span class="kw">while</span> x > 0: x -= 1
+
+<span class="cm"># Functions</span>
+<span class="kw">def</span> greet(name, greeting="Hello"):
+    <span class="kw">return</span> f"{greeting}, {name}!"
+
+<span class="cm"># List comprehension</span>
+squares = [x**2 <span class="kw">for</span> x <span class="kw">in</span> range(10)]</div>
+    <div class="tip-box">💡 Python uses indentation (4 spaces) instead of curly braces. Consistent indentation is mandatory!</div>`},
+   {id:2,title:'OOP in Python',active:true,dur:'50 min',content:`
+    <h3>Classes & Objects</h3>
+    <div class="code-block"><span class="kw">class</span> Animal:
+    <span class="kw">def</span> __init__(self, name, sound):
+        self.name = name
+        self.sound = sound
+    <span class="kw">def</span> speak(self):
+        <span class="kw">return</span> f"{self.name} says {self.sound}!"
+
+<span class="kw">class</span> Dog(Animal):            <span class="cm"># Inheritance</span>
+    <span class="kw">def</span> __init__(self, name):
+        super().__init__(name, "Woof")
+    <span class="kw">def</span> fetch(self, item):
+        <span class="kw">return</span> f"{self.name} fetches {item}!"
+
+dog = Dog("Rex")
+print(dog.speak())   <span class="cm"># Rex says Woof!</span></div>
+    <div class="tip-box">💡 The 4 pillars of OOP: Encapsulation, Abstraction, Inheritance, Polymorphism (EAIP)</div>`},
+   {id:3,title:'NumPy & Pandas',dur:'50 min',content:`
+    <div class="code-block"><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+arr = np.array([1,2,3,4,5])
+arr * 2         <span class="cm"># [2,4,6,8,10] element-wise</span>
+np.mean(arr)    <span class="cm"># 3.0</span>
+
+df = pd.DataFrame({"A":[1,2,3], "B":[4,5,6]})
+df.describe()   <span class="cm"># summary statistics</span>
+df[df["A"] > 1] <span class="cm"># filter rows</span>
+df.groupby("A").mean()  <span class="cm"># group aggregation</span></div>`},
+   {id:4,title:'Machine Learning Intro',dur:'60 min',content:`
+    <div class="code-block"><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> mean_squared_error
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+model = LinearRegression()
+model.fit(X_train, y_train)
+preds = model.predict(X_test)
+mse = mean_squared_error(y_test, preds)</div>
+    <div class="tip-box">💡 Supervised = labelled data. Unsupervised = find patterns. Reinforcement = reward signals.</div>`},
+  ]},
+ {id:'javascript',title:'JavaScript & Web Dev',subj:'JavaScript',icon:'⚡',color:'#f59f00',bg:'#fff9db',diff:'Beginner',enrolled:298,progress:40,score:76,
+  modules:[
+   {id:1,title:'JS Fundamentals',done:true,dur:'35 min',content:`
+    <div class="code-block"><span class="cm">// Variable declarations</span>
+<span class="kw">let</span> name = "Alice";      <span class="cm">// block-scoped, reassignable</span>
+<span class="kw">const</span> PI = 3.14159;    <span class="cm">// block-scoped, constant</span>
+
+<span class="cm">// typeof</span>
+<span class="kw">typeof</span> 42          <span class="cm">// "number"</span>
+<span class="kw">typeof</span> null        <span class="cm">// "object" (historic JS bug!)</span>
+<span class="kw">typeof</span> []          <span class="cm">// "object" (arrays ARE objects)</span>
+
+<span class="cm">// Falsy values: false, 0, "", null, undefined, NaN</span>
+<span class="cm">// Everything else is truthy</span></div>
+    <div class="tip-box">💡 Always use === (strict equality) instead of == to avoid type coercion bugs!</div>`},
+   {id:2,title:'Functions & Closures',active:true,dur:'40 min',content:`
+    <div class="code-block"><span class="cm">// Arrow function (lexical this)</span>
+<span class="kw">const</span> multiply = (a, b) => a * b;
+
+<span class="cm">// Default & Rest params</span>
+<span class="kw">const</span> greet = (name = "World") => \`Hello, \${name}!\`;
+<span class="kw">const</span> sum = (...nums) => nums.reduce((a, b) => a + b, 0);
+
+<span class="cm">// Closure — inner fn remembers outer scope</span>
+<span class="kw">function</span> makeCounter() {
+  <span class="kw">let</span> count = 0;
+  <span class="kw">return</span> {
+    increment: () => ++count,
+    get: () => count
+  };
+}
+<span class="kw">const</span> counter = makeCounter();
+counter.increment();  <span class="cm">// count = 1 (private!)</span></div>
+    <div class="tip-box">💡 A closure is a function that remembers variables from its outer scope even after the outer function returns.</div>`},
+   {id:3,title:'Async JS & Promises',dur:'45 min',content:`
+    <div class="code-block"><span class="cm">// async/await (cleaner syntax)</span>
+<span class="kw">async function</span> loadUser(id) {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> res = <span class="kw">await</span> fetch(\`/api/users/\${id}\`);
+    <span class="kw">const</span> user = <span class="kw">await</span> res.json();
+    <span class="kw">return</span> user;
+  } <span class="kw">catch</span> (err) {
+    console.error("Failed:", err);
+  }
+}
+
+<span class="cm">// Promise.all — run in parallel</span>
+<span class="kw">const</span> [a, b] = <span class="kw">await</span> Promise.all([fetchA(), fetchB()]);</div>`},
+   {id:4,title:'DOM & Events',dur:'40 min',content:`
+    <div class="code-block"><span class="cm">// Selecting elements</span>
+document.querySelector("#id")           <span class="cm">// single</span>
+document.querySelectorAll(".class")      <span class="cm">// NodeList</span>
+
+<span class="cm">// Modifying DOM</span>
+el.textContent = "new text";
+el.classList.add("active");
+el.classList.toggle("open");
+
+<span class="cm">// Events</span>
+btn.addEventListener("click", (e) => {
+  e.preventDefault();
+  console.log("clicked!", e.target);
+});
+
+<span class="cm">// Event delegation (efficient)</span>
+document.addEventListener("click", (e) => {
+  <span class="kw">if</span> (e.target.matches(".btn")) handleClick(e);
+});</div>
+    <div class="tip-box">💡 Event delegation attaches ONE listener to a parent instead of many to children — great for dynamic lists!</div>`},
+  ]},
+ {id:'java',title:'Java Programming',subj:'Java',icon:'☕',color:'#e03131',bg:'#fff5f5',diff:'Intermediate',enrolled:245,progress:30,score:73,
+  modules:[
+   {id:1,title:'Java Fundamentals',done:true,dur:'38 min',content:`
+    <div class="code-block"><span class="cm">// Every Java program needs a class and main method</span>
+<span class="kw">public class</span> Hello {
+    <span class="kw">public static void</span> main(String[] args) {
+        System.out.println("Hello, World!");
+        <span class="kw">int</span> x = 5;
+        <span class="kw">double</span> y = 3.14;
+        <span class="kw">boolean</span> flag = <span class="kw">true</span>;
+        String s = "Java";
+        String.format("Hello %s! You are %d", name, age);
+    }
+}</div>
+    <div class="tip-box">💡 Java is statically typed — every variable must declare its type. Types are checked at compile time.</div>`},
+   {id:2,title:'OOP in Java',active:true,dur:'50 min',content:`
+    <div class="code-block"><span class="kw">public class</span> Animal {
+    <span class="kw">private</span> String name;
+    <span class="kw">public</span> Animal(String name) { this.name = name; }
+    <span class="kw">public</span> String getName() { <span class="kw">return</span> name; }
+    <span class="kw">public</span> String speak() { <span class="kw">return</span> name + " makes a sound"; }
+}
+
+<span class="kw">public class</span> Dog <span class="kw">extends</span> Animal {
+    <span class="kw">public</span> Dog(String name) { <span class="kw">super</span>(name); }
+    @Override
+    <span class="kw">public</span> String speak() { <span class="kw">return</span> getName() + " says Woof!"; }
+}
+
+<span class="kw">public interface</span> Flyable {
+    <span class="kw">void</span> fly();
+    <span class="kw">default</span> String mode() { <span class="kw">return</span> "wings"; }
+}</div>
+    <div class="tip-box">💡 Java supports single class inheritance but multiple interface implementation — use interfaces for capabilities!</div>`},
+   {id:3,title:'Collections Framework',dur:'45 min',content:`
+    <div class="code-block">List&lt;String&gt; list = <span class="kw">new</span> ArrayList&lt;&gt;();
+list.add("Alice"); Collections.sort(list);
+
+Map&lt;String, Integer&gt; map = <span class="kw">new</span> HashMap&lt;&gt;();
+map.put("score", 95);
+map.getOrDefault("level", 1);
+
+<span class="cm">// Stream API (functional)</span>
+list.stream()
+    .filter(s -> s.startsWith("A"))
+    .map(String::toUpperCase)
+    .collect(Collectors.toList());</div>`},
+   {id:4,title:'Exception Handling',dur:'35 min',content:`
+    <div class="code-block"><span class="kw">try</span> {
+    <span class="kw">int</span> result = 10 / 0;
+} <span class="kw">catch</span> (ArithmeticException e) {
+    System.err.println("Math error: " + e.getMessage());
+} <span class="kw">finally</span> {
+    System.out.println("Always runs");
+}
+
+<span class="cm">// Try-with-resources (auto-closes)</span>
+<span class="kw">try</span> (BufferedReader br = <span class="kw">new</span> BufferedReader(<span class="kw">new</span> FileReader("file.txt"))) {
+    String line;
+    <span class="kw">while</span> ((line = br.readLine()) != <span class="kw">null</span>) System.out.println(line);
+}</div>`},
+  ]},
+ {id:'cpp',title:'C++ Programming',subj:'C++',icon:'⚙️',color:'#1971c2',bg:'#e7f5ff',diff:'Advanced',enrolled:187,progress:25,score:68,
+  modules:[
+   {id:1,title:'C++ Fundamentals',done:true,dur:'40 min',content:`
+    <div class="code-block">#include &lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> x = 5;
+    <span class="kw">double</span> y = 3.14;
+    string s = "Hello C++";
+    <span class="kw">auto</span> z = 42;           <span class="cm">// type deduced (C++11)</span>
+
+    cout &lt;&lt; "Value: " &lt;&lt; x &lt;&lt; endl;
+    cin &gt;&gt; x;
+
+    <span class="cm">// References (alias)</span>
+    <span class="kw">int</span>&amp; ref = x;
+    ref = 10;              <span class="cm">// x is now 10</span>
+    <span class="kw">return</span> 0;
+}</div>
+    <div class="tip-box">💡 C++ gives direct memory control. With great power comes great responsibility — always initialize variables!</div>`},
+   {id:2,title:'Pointers & Memory',active:true,dur:'55 min',content:`
+    <div class="code-block"><span class="kw">int</span> x = 42;
+<span class="kw">int</span>* p = &amp;x;          <span class="cm">// p holds address of x</span>
+cout &lt;&lt; *p;           <span class="cm">// 42 — dereference</span>
+
+<span class="cm">// Dynamic memory</span>
+<span class="kw">int</span>* arr = <span class="kw">new int</span>[5];
+arr[0] = 10;
+<span class="kw">delete</span>[] arr;         <span class="cm">// MUST free memory!</span>
+
+<span class="cm">// Smart pointers (C++11)</span>
+#include &lt;memory&gt;
+<span class="kw">auto</span> ptr = make_unique&lt;<span class="kw">int</span>&gt;(42);
+<span class="kw">auto</span> sptr = make_shared&lt;string&gt;("hi");
+<span class="cm">// Auto cleanup — no delete needed!</span></div>
+    <div class="warn-box">⚠️ Memory leaks occur when you new without delete. Use smart pointers in modern C++11+ to avoid this!</div>`},
+   {id:3,title:'OOP in C++',dur:'50 min',content:`
+    <div class="code-block"><span class="kw">class</span> Rectangle {
+<span class="kw">private</span>:
+    <span class="kw">double</span> width, height;
+<span class="kw">public</span>:
+    Rectangle(<span class="kw">double</span> w, <span class="kw">double</span> h) : width(w), height(h) {}
+    ~Rectangle() {}
+    <span class="kw">double</span> area() <span class="kw">const</span> { <span class="kw">return</span> width * height; }
+    Rectangle operator+(const Rectangle&amp; o) {
+        <span class="kw">return</span> Rectangle(width+o.width, height+o.height);
+    }
+};
+<span class="kw">class</span> Shape {
+<span class="kw">public</span>:
+    <span class="kw">virtual double</span> area() = 0;  <span class="cm">// pure virtual</span>
+    <span class="kw">virtual</span> ~Shape() {}
+};</div>`},
+   {id:4,title:'STL & Templates',dur:'50 min',content:`
+    <div class="code-block">#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;algorithm&gt;
+
+vector&lt;<span class="kw">int</span>&gt; v = {3, 1, 4, 1, 5};
+v.push_back(9);
+sort(v.begin(), v.end());
+
+map&lt;string, <span class="kw">int</span>&gt; scores;
+scores["Alice"] = 95;
+<span class="kw">for</span> (<span class="kw">auto</span>&amp; [key, val] : scores)
+    cout &lt;&lt; key &lt;&lt; ": " &lt;&lt; val;
+
+<span class="cm">// Template function</span>
+<span class="kw">template</span>&lt;<span class="kw">typename</span> T&gt;
+T maxVal(T a, T b) { <span class="kw">return</span> a &gt; b ? a : b; }</div>
+    <div class="tip-box">💡 Use std::unordered_map for O(1) average lookups vs std::map at O(log n).</div>`},
+  ]},
+ {id:'dsa',title:'Data Structures & Algorithms',subj:'DSA',icon:'🌳',color:'#7950f2',bg:'#f3f0ff',diff:'Advanced',enrolled:267,progress:30,score:71,
+  modules:[
+   {id:1,title:'Arrays & Big-O Notation',done:true,dur:'35 min',content:`
+    <h3>Big-O Complexity</h3>
+    <table class="complexity-table">
+      <tr><th>Notation</th><th>Name</th><th>Example</th></tr>
+      <tr><td>O(1)</td><td>Constant</td><td>Array index access</td></tr>
+      <tr><td>O(log n)</td><td>Logarithmic</td><td>Binary search</td></tr>
+      <tr><td>O(n)</td><td>Linear</td><td>Linear search, single loop</td></tr>
+      <tr><td>O(n log n)</td><td>Linearithmic</td><td>Merge sort, heap sort</td></tr>
+      <tr><td>O(n²)</td><td>Quadratic</td><td>Bubble sort, nested loops</td></tr>
+      <tr><td>O(2ⁿ)</td><td>Exponential</td><td>Recursive fibonacci (naive)</td></tr>
+    </table>`},
+   {id:2,title:'Linked Lists',done:true,dur:'40 min',content:`
+    <div class="code-block"><span class="kw">class</span> Node:
+    <span class="kw">def</span> __init__(self, data):
+        self.data = data; self.next = <span class="kw">None</span>
+
+<span class="kw">class</span> LinkedList:
+    <span class="kw">def</span> __init__(self): self.head = <span class="kw">None</span>
+    <span class="kw">def</span> prepend(self, data):
+        node = Node(data)
+        node.next = self.head
+        self.head = node  <span class="cm"># O(1)</span></div>
+    <div class="tip-box">💡 Doubly linked lists have prev+next pointers — deleting a known node is O(1)!</div>`},
+   {id:3,title:'Stacks & Queues',active:true,dur:'35 min',content:`
+    <div class="code-block"><span class="kw">stack</span> = []
+stack.append(1); stack.append(2)
+stack.pop()  <span class="cm"># 2 (LIFO)</span>
+
+<span class="kw">from</span> collections <span class="kw">import</span> deque
+q = deque()
+q.append(1); q.popleft()  <span class="cm"># 1 (FIFO)</span></div>`},
+   {id:4,title:'Binary Trees & BST',dur:'50 min',content:`
+    <div class="formula">BST: Left < Parent < Right
+Search/Insert/Delete: O(h) — h = O(log n) balanced</div>
+    <div class="code-block"><span class="kw">def</span> insert(root, key):
+    <span class="kw">if not</span> root: <span class="kw">return</span> TreeNode(key)
+    <span class="kw">if</span> key < root.val: root.left = insert(root.left, key)
+    <span class="kw">else</span>: root.right = insert(root.right, key)
+    <span class="kw">return</span> root</div>`},
+   {id:5,title:'Sorting Algorithms',dur:'45 min',content:`
+    <table class="complexity-table">
+      <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable?</th></tr>
+      <tr><td>Bubble Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✓</td></tr>
+      <tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>✓</td></tr>
+      <tr><td>Quick Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>✗</td></tr>
+      <tr><td>Heap Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>✗</td></tr>
+    </table>`},
+   {id:6,title:'Graphs & BFS/DFS',dur:'55 min',content:`
+    <div class="code-block"><span class="kw">from</span> collections <span class="kw">import</span> deque
+<span class="kw">def</span> bfs(graph, start):
+    visited = set([start]); q = deque([start])
+    <span class="kw">while</span> q:
+        node = q.popleft()
+        <span class="kw">for</span> nbr <span class="kw">in</span> graph[node]:
+            <span class="kw">if</span> nbr <span class="kw">not in</span> visited:
+                visited.add(nbr); q.append(nbr)</div>
+    <div class="tip-box">💡 BFS = shortest path (unweighted). DFS = explore fully. Both O(V+E).</div>`},
+   {id:7,title:'Dynamic Programming',dur:'60 min',content:`
+    <div class="code-block"><span class="cm"># Fibonacci DP — O(n) vs naive O(2ⁿ)</span>
+<span class="kw">def</span> fib_dp(n):
+    dp = [0, 1] + [0]*(n-1)
+    <span class="kw">for</span> i <span class="kw">in</span> range(2, n+1): dp[i] = dp[i-1] + dp[i-2]
+    <span class="kw">return</span> dp[n]
+
+<span class="cm"># 0/1 Knapsack — O(n·W)</span>
+<span class="kw">def</span> knapsack(weights, values, W):
+    n = len(weights)
+    dp = [[0]*(W+1) <span class="kw">for</span> _ <span class="kw">in</span> range(n+1)]
+    <span class="kw">for</span> i <span class="kw">in</span> range(1, n+1):
+        <span class="kw">for</span> w <span class="kw">in</span> range(W+1):
+            dp[i][w] = dp[i-1][w]
+            <span class="kw">if</span> weights[i-1] <= w:
+                dp[i][w] = max(dp[i][w], values[i-1]+dp[i-1][w-weights[i-1]])
+    <span class="kw">return</span> dp[n][W]</div>`},
+  ]},
+ {id:'typescript',title:'TypeScript & Node.js',subj:'TypeScript',icon:'🔷',color:'#1c7ed6',bg:'#e7f5ff',diff:'Intermediate',enrolled:201,progress:20,score:70,
+  modules:[
+   {id:1,title:'TypeScript Fundamentals',done:true,dur:'38 min',content:`
+    <div class="code-block"><span class="cm">// TypeScript — JavaScript with static types</span>
+<span class="kw">let</span> name: string = "Alice";
+<span class="kw">let</span> age: number = 30;
+<span class="kw">let</span> scores: number[] = [90, 85, 92];
+<span class="kw">let</span> id: string | number = 42;  <span class="cm">// union type</span>
+
+<span class="kw">interface</span> User {
+  id: number;
+  name: string;
+  email?: string;            <span class="cm">// optional</span>
+  readonly role: string;     <span class="cm">// immutable</span>
+}
+
+<span class="kw">type</span> Status = "active" | "inactive" | "pending";</div>
+    <div class="tip-box">💡 TypeScript catches type errors at compile time — huge for large codebases and team collaboration!</div>`},
+   {id:2,title:'Generics & Utility Types',active:true,dur:'45 min',content:`
+    <div class="code-block"><span class="cm">// Generics</span>
+<span class="kw">function</span> identity&lt;T&gt;(arg: T): T { <span class="kw">return</span> arg; }
+
+<span class="kw">interface</span> ApiResponse&lt;T&gt; {
+  data: T;
+  status: number;
+}
+
+<span class="cm">// Utility Types</span>
+<span class="kw">type</span> PartialUser = Partial&lt;User&gt;;      <span class="cm">// all optional</span>
+<span class="kw">type</span> RequiredUser = Required&lt;User&gt;;    <span class="cm">// all required</span>
+<span class="kw">type</span> UserName = Pick&lt;User, "name" | "email"&gt;;
+<span class="kw">type</span> NoId = Omit&lt;User, "id"&gt;;
+<span class="kw">type</span> StrMap = Record&lt;string, number&gt;;</div>`},
+   {id:3,title:'Node.js & Express',dur:'55 min',content:`
+    <div class="code-block"><span class="kw">import</span> express <span class="kw">from</span> "express";
+<span class="kw">const</span> app = express();
+app.use(express.json());
+
+app.get("/users/:id", <span class="kw">async</span> (req, res) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> user = <span class="kw">await</span> User.findById(req.params.id);
+    <span class="kw">if</span> (!user) <span class="kw">return</span> res.status(404).json({ error: "Not found" });
+    res.json(user);
+  } <span class="kw">catch</span> (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+<span class="cm">// Middleware</span>
+<span class="kw">const</span> auth = (req, res, next) => {
+  <span class="kw">if</span> (!req.headers.authorization) <span class="kw">return</span> res.status(401).json({ error: "Unauthorized" });
+  next();
+};
+app.listen(3000);</div>`},
+  ]},
+];
+
+
+// ═══════════════════════════════════════════════════════
+// QUIZZES DATA — Programming Language Quizzes
+// ═══════════════════════════════════════════════════════
+const QUIZZES = [
+ {id:'qpython',subj:'Python',color:'#e67700',stripe:'linear-gradient(90deg,#e67700,#f59f00)',icon:'🐍',title:'Python Fundamentals Quiz',qs:[
+  {q:'len([1,2,3,4]) returns?',opts:['3','4','5','Error'],ans:1,exp:'len() counts list items. [1,2,3,4] has 4 items.'},
+  {q:'5 // 2 in Python equals?',opts:['2.5','2','3','2.0'],ans:1,exp:'// is floor (integer) division. 5 div 2 = 2 with remainder 1 → returns integer 2'},
+  {q:'Which is IMMUTABLE in Python?',opts:['list','dict','set','tuple'],ans:3,exp:'Tuples are immutable — cannot be changed after creation'},
+  {q:'What does "self" refer to in a class method?',opts:['The class itself','The instance object','A global variable','The parent class'],ans:1,exp:'self refers to the current instance of the class — like "this" in Java/JS'},
+  {q:'Output of [x**2 for x in range(4)]?',opts:['[1,4,9,16]','[0,1,4,9]','[0,2,4,6]','[1,2,3,4]'],ans:1,exp:'range(4) = 0,1,2,3. Squares: 0,1,4,9 → [0,1,4,9]'},
+ ]},
+ {id:'qjavascript',subj:'JavaScript',color:'#f59f00',stripe:'linear-gradient(90deg,#f59f00,#fab005)',icon:'⚡',title:'JavaScript & ES6+ Quiz',qs:[
+  {q:'typeof null in JavaScript returns?',opts:['"null"','"object"','"undefined"','"string"'],ans:1,exp:'"typeof null === object" is a historic JS bug that was never fixed for backwards compatibility'},
+  {q:'Which keyword creates a block-scoped variable?',opts:['var','function','let','window'],ans:2,exp:'let (and const) are block-scoped. var is function-scoped and can cause bugs due to hoisting.'},
+  {q:'What does === check?',opts:['Value only','Type only','Value AND type','Reference'],ans:2,exp:'=== is strict equality — checks both value AND type. 5 === "5" is false.'},
+  {q:'Promise.all([a, b, c]) resolves when?',opts:['First promise resolves','All promises resolve','Any promise rejects','After 1 second'],ans:1,exp:'Promise.all resolves only when ALL promises in the array have resolved.'},
+  {q:'Arrow functions differ in which key way?',opts:['Syntax only','No own "this" binding','Cannot return values','No parameters allowed'],ans:1,exp:'Arrow functions do NOT have their own "this" — they inherit from the surrounding lexical scope.'},
+ ]},
+ {id:'qjava',subj:'Java',color:'#e03131',stripe:'linear-gradient(90deg,#e03131,#c92a2a)',icon:'☕',title:'Java OOP & Collections Quiz',qs:[
+  {q:'Java is a ____ language?',opts:['Dynamically typed','Interpreted only','Statically typed','Weakly typed'],ans:2,exp:'Java is statically typed — all types are checked at compile time, before execution.'},
+  {q:'Output of System.out.println(10/3)?',opts:['3.33','3','4','Error'],ans:1,exp:'Both are int, Java performs integer division → 3 (truncates decimal)'},
+  {q:'Which access modifier restricts to the class only?',opts:['public','protected','default','private'],ans:3,exp:'private restricts access to within the declaring class only — core of encapsulation.'},
+  {q:'ArrayList vs Array — key difference?',opts:['ArrayList is faster','ArrayList is dynamic sized','Array allows objects','Array is sorted'],ans:1,exp:'ArrayList is a dynamic-size resizable array. Regular arrays have fixed size defined at creation.'},
+  {q:'The @Override annotation means?',opts:['New method','Method is overloaded','Method overrides parent','Method is abstract'],ans:2,exp:'@Override tells the compiler this method intentionally overrides a superclass method.'},
+ ]},
+ {id:'qcpp',subj:'C++',color:'#1971c2',stripe:'linear-gradient(90deg,#1971c2,#1c7ed6)',icon:'⚙️',title:'C++ Pointers & OOP Quiz',qs:[
+  {q:'int* p = &x; — what does *p give you?',opts:['Memory address of x','Value of x','Pointer to pointer','Compile error'],ans:1,exp:'* dereferences the pointer — it gives the value stored at the memory address held by p.'},
+  {q:'What causes a memory leak in C++?',opts:['Using references','new without delete','Stack allocation','Using const'],ans:1,exp:'Calling new allocates heap memory. If you never call delete, that memory is never freed = leak.'},
+  {q:'What is a virtual function?',opts:['Faster function','Compile-time only','Runtime polymorphism','Static method'],ans:2,exp:'Virtual functions enable runtime polymorphism — correct overridden version is called at runtime.'},
+  {q:'vector<int> vs int[] — key advantage?',opts:['vector is faster','vector is dynamic-sized','Array has bounds checking','Both same'],ans:1,exp:'std::vector is a dynamic-size container. It grows automatically, unlike fixed-size C arrays.'},
+ ]},
+ {id:'qdsa',subj:'DSA',color:'#7950f2',stripe:'linear-gradient(90deg,#7950f2,#4c6ef5)',icon:'🌳',title:'Data Structures & Algorithms',qs:[
+  {q:'Time complexity of binary search?',opts:['O(1)','O(n)','O(log n)','O(n²)'],ans:2,exp:'Binary search halves the search space each step → O(log n)'},
+  {q:'Which data structure is LIFO?',opts:['Queue','Stack','Linked List','Heap'],ans:1,exp:'Stack = Last In, First Out (LIFO). Queue = First In, First Out (FIFO).'},
+  {q:'Best-case time for merge sort?',opts:['O(n)','O(n log n)','O(n²)','O(log n)'],ans:1,exp:'Merge sort is always O(n log n) — best, average, and worst case.'},
+  {q:'BST inorder traversal gives?',opts:['Random order','Sorted ascending','Reverse sorted','Level order'],ans:1,exp:'Inorder (Left→Root→Right) on a BST visits nodes in ascending sorted order.'},
+  {q:'Space complexity of BFS?',opts:['O(1)','O(V)','O(E)','O(V+E)'],ans:1,exp:'BFS stores at most O(V) nodes in the queue at any time.'},
+ ]},
+ {id:'qwebdev',subj:'Web Dev',color:'#0c8599',stripe:'linear-gradient(90deg,#0c8599,#1098ad)',icon:'🌐',title:'HTML, CSS & React Quiz',qs:[
+  {q:'Semantic HTML5 tag for navigation?',opts:['<div id="nav">','<navigation>','<nav>','<menu>'],ans:2,exp:'<nav> is the semantic HTML5 element for navigation links — improves accessibility and SEO.'},
+  {q:'CSS Flexbox — justify-content aligns along?',opts:['Cross axis','Main axis','Both axes','Z axis'],ans:1,exp:'justify-content positions items along the main axis (horizontal in row, vertical in column).'},
+  {q:'React useState — component re-renders when?',opts:['Every second','When state changes','On page reload','Always'],ans:1,exp:'React re-renders when state or props change — efficient via virtual DOM diffing.'},
+  {q:'useEffect with [] dependency array runs?',opts:['Every render','Never','Once on mount','On unmount only'],ans:2,exp:'useEffect(() => {...}, []) runs only once after the initial mount — like componentDidMount.'},
+ ]},
+];
+
+
+// ═══════════════════════════════════════════════════════
+// REFERENCE NOTES — Coding Language Cheat Sheets
+// ═══════════════════════════════════════════════════════
+const REF_NOTES = {
+ 'Python':[
+  {title:'Python Cheat Sheet',content:`<div class="code-block"><span class="cm"># Comprehensions</span>
+squares = [x**2 <span class="kw">for</span> x <span class="kw">in</span> range(10)]
+evens   = [x <span class="kw">for</span> x <span class="kw">in</span> range(20) <span class="kw">if</span> x%2==0]
+d = {k:v <span class="kw">for</span> k,v <span class="kw">in</span> zip(keys,vals)}
+
+<span class="cm"># String formatting</span>
+f"{name!r} is {age} years old"
+"{:.2f}".format(3.14159)  <span class="cm"># → '3.14'</span>
+
+<span class="cm"># Lambda & map/filter</span>
+double = <span class="kw">lambda</span> x: x*2
+result = list(map(double, [1,2,3]))</div>`},
+  {title:'OOP Quick Reference',content:`<div class="code-block"><span class="cm"># Class structure</span>
+<span class="kw">class</span> MyClass(ParentClass):
+    class_var = 0              <span class="cm"># shared by all instances</span>
+    <span class="kw">def</span> __init__(self): ...    <span class="cm"># constructor</span>
+    <span class="kw">def</span> __str__(self): ...     <span class="cm"># string repr</span>
+    <span class="kw">def</span> __len__(self): ...     <span class="cm"># len() support</span>
+    @classmethod
+    <span class="kw">def</span> from_string(cls, s): ...  <span class="cm"># alt constructor</span>
+    @staticmethod
+    <span class="kw">def</span> helper(): ...          <span class="cm"># no self/cls</span></div>`},
+  {title:'NumPy & Pandas Quick Ref',content:`<div class="code-block">np.zeros(5)     np.ones(3)     np.arange(0,10,2)
+np.reshape(arr,(2,3))      np.dot(A,B)
+np.mean(arr)    np.std(arr)   np.median(arr)
+
+df.head()  df.tail()  df.info()  df.describe()
+df.dropna() df.fillna(0)  df.rename(columns={})
+df.sort_values('col', ascending=False)
+df.groupby('col').agg({'val':'mean'})</div>`},
+ ],
+ 'JavaScript':[
+  {title:'JS ES6+ Cheat Sheet',content:`<div class="code-block"><span class="cm">// Destructuring</span>
+<span class="kw">const</span> {name, age = 0} = user;
+<span class="kw">const</span> [first, ...rest] = arr;
+
+<span class="cm">// Template literals</span>
+\`Hello, \${name}! Sum: \${a + b}\`
+
+<span class="cm">// Optional chaining & nullish coalescing</span>
+user?.address?.city    <span class="cm">// no TypeError if undefined</span>
+val ?? "default"       <span class="cm">// fallback if null/undefined</span>
+
+<span class="cm">// Spread / Object methods</span>
+<span class="kw">const</span> merged = {...obj1, ...obj2};
+Object.keys(obj); Object.values(obj); Object.entries(obj);</div>`},
+  {title:'Async Patterns',content:`<div class="code-block"><span class="cm">// Async/Await pattern</span>
+<span class="kw">async function</span> fetchData(url) {
+  <span class="kw">const</span> res = <span class="kw">await</span> fetch(url);
+  <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> Error(res.statusText);
+  <span class="kw">return</span> res.json();
+}
+
+<span class="cm">// Error handling</span>
+<span class="kw">try</span> {
+  <span class="kw">const</span> data = <span class="kw">await</span> fetchData(url);
+} <span class="kw">catch</span>(e) { console.error(e); }
+
+<span class="cm">// Parallel execution</span>
+<span class="kw">const</span> results = <span class="kw">await</span> Promise.all([a(), b(), c()]);</div>`},
+  {title:'Array Methods',content:`<div class="code-block">arr.map(x => x*2)        <span class="cm">// transform → new array</span>
+arr.filter(x => x > 0)   <span class="cm">// filter → new array</span>
+arr.reduce((acc,x) => acc+x, 0)  <span class="cm">// accumulate</span>
+arr.find(x => x.id===5)  <span class="cm">// first match or undefined</span>
+arr.some(x => x > 10)    <span class="cm">// any match → boolean</span>
+arr.every(x => x > 0)    <span class="cm">// all match → boolean</span>
+arr.flat(2)              <span class="cm">// flatten 2 levels</span>
+arr.flatMap(x => [x, x]) <span class="cm">// map then flatten</span></div>`},
+ ],
+ 'Java':[
+  {title:'Java Syntax Quick Ref',content:`<div class="code-block"><span class="cm">// Common patterns</span>
+String.valueOf(42);        <span class="cm">// int → String</span>
+Integer.parseInt("42");    <span class="cm">// String → int</span>
+Math.max(a,b);  Math.abs(x);  Math.sqrt(x);
+Arrays.sort(arr);  Arrays.toString(arr);
+String s = String.join(", ", list);
+s.contains("hi");  s.startsWith("A");  s.trim();</div>`},
+  {title:'Collections Cheat Sheet',content:`<div class="code-block"><span class="cm">// List</span>
+List&lt;T&gt; list = new ArrayList&lt;&gt;();
+list.add(x); list.get(0); list.size(); list.remove(0);
+Collections.sort(list);  Collections.reverse(list);
+
+<span class="cm">// Map</span>
+Map&lt;K,V&gt; map = new HashMap&lt;&gt;();
+map.put(k,v); map.get(k); map.containsKey(k);
+map.getOrDefault(k, def); map.putIfAbsent(k,v);
+
+<span class="cm">// Set</span>
+Set&lt;T&gt; set = new HashSet&lt;&gt;();
+set.add(x); set.contains(x); set.remove(x);</div>`},
+ ],
+ 'C++':[
+  {title:'C++ Modern Features (C++11/17)',content:`<div class="code-block"><span class="cm">// Auto type deduction</span>
+<span class="kw">auto</span> x = 42;
+<span class="kw">auto</span> it = v.begin();
+
+<span class="cm">// Range-based for</span>
+<span class="kw">for</span> (<span class="kw">const auto</span>&amp; item : vec) { ... }
+
+<span class="cm">// Structured bindings (C++17)</span>
+<span class="kw">for</span> (<span class="kw">auto</span>&amp; [key, val] : myMap) { ... }
+
+<span class="cm">// Lambda</span>
+<span class="kw">auto</span> square = [](<span class="kw">int</span> x) { <span class="kw">return</span> x*x; };
+sort(v.begin(), v.end(), [](<span class="kw">int</span> a, <span class="kw">int</span> b){ <span class="kw">return</span> a&lt;b; });</div>`},
+  {title:'STL Containers Reference',content:`<div class="code-block">vector&lt;T&gt;:   push_back, pop_back, at, size, empty
+deque&lt;T&gt;:    push_front, push_back, pop_front
+list&lt;T&gt;:     insert, erase, splice (O(1) insert)
+map&lt;K,V&gt;:    insert, find, count, lower_bound (O(log n))
+unordered_map&lt;K,V&gt;: O(1) avg get/set
+set&lt;T&gt;:      insert, find, erase, count (O(log n))
+priority_queue&lt;T&gt;: top, push, pop (max-heap default)</div>`},
+ ],
+ 'DSA':[
+  {title:'Big-O Quick Reference',content:`<table class="complexity-table"><tr><th>O</th><th>Name</th><th>Example</th></tr><tr><td>O(1)</td><td>Constant</td><td>Array access</td></tr><tr><td>O(log n)</td><td>Log</td><td>Binary search</td></tr><tr><td>O(n)</td><td>Linear</td><td>Linear scan</td></tr><tr><td>O(n log n)</td><td>Linearithmic</td><td>Merge sort</td></tr><tr><td>O(n²)</td><td>Quadratic</td><td>Bubble sort</td></tr><tr><td>O(2ⁿ)</td><td>Exponential</td><td>Naive recursion</td></tr></table>`},
+  {title:'Data Structures Summary',content:`<div class="formula">Array:     Access O(1)  Search O(n)  Insert O(n)
+LinkedList:Access O(n)  Insert O(1) at head
+Stack:     Push O(1)   Pop O(1)
+Queue:     Enqueue O(1) Dequeue O(1)
+BST:       All ops O(h); h=O(log n) balanced
+Hash Map:  Average O(1) all ops; O(n) worst</div>`},
+  {title:'Sorting Algorithms',content:`<table class="complexity-table"><tr><th>Sort</th><th>Best</th><th>Avg</th><th>Worst</th><th>Stable</th></tr><tr><td>Bubble</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>✓</td></tr><tr><td>Merge</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>✓</td></tr><tr><td>Quick</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>✗</td></tr><tr><td>Heap</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>✗</td></tr></table>`},
+ ],
+ 'TypeScript':[
+  {title:'TypeScript Type System',content:`<div class="code-block"><span class="cm">// Type assertions</span>
+<span class="kw">const</span> x = val <span class="kw">as</span> string;
+<span class="kw">const</span> y = &lt;string&gt;val;
+
+<span class="cm">// Type guards</span>
+<span class="kw">if</span> (<span class="kw">typeof</span> x === "string") { x.toUpperCase(); }
+<span class="kw">if</span> (x <span class="kw">instanceof</span> Date) { x.getFullYear(); }
+<span class="kw">function</span> isUser(obj: <span class="kw">any</span>): obj is User {
+  <span class="kw">return</span> "id" <span class="kw">in</span> obj &amp;&amp; "name" <span class="kw">in</span> obj;
+}
+
+<span class="cm">// Mapped types</span>
+<span class="kw">type</span> Nullable&lt;T&gt; = { [P <span class="kw">in keyof</span> T]: T[P] | null };</div>`},
+ ],
+ 'Web Dev':[
+  {title:'CSS Modern Layout',content:`<div class="code-block"><span class="cm">/* Flexbox */</span>
+.flex { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+
+<span class="cm">/* Grid */</span>
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+
+<span class="cm">/* CSS Variables */</span>
+:root { --primary:#3b5bdb; --radius:8px; }
+.btn { background:var(--primary); border-radius:var(--radius); }
+
+<span class="cm">/* Media queries */</span>
+@media (max-width:768px) { .sidebar { display:none; } }</div>`},
+  {title:'React Hooks Reference',content:`<div class="code-block">useState(init)          <span class="cm">// local state</span>
+useEffect(fn, deps)     <span class="cm">// side effects</span>
+useContext(MyCtx)       <span class="cm">// consume context</span>
+useReducer(reducer, init) <span class="cm">// complex state</span>
+useRef(init)            <span class="cm">// mutable ref, no re-render</span>
+useMemo(() => val, deps) <span class="cm">// memoize computed value</span>
+useCallback(fn, deps)   <span class="cm">// memoize function ref</span>
+useId()                 <span class="cm">// stable unique ID</span></div>`},
+ ],
+};
+
+const ACHIEVEMENTS = [
+ {icon:'🏆',title:'First Quiz',desc:'Completed first quiz',earned:true},
+ {icon:'🔥',title:'7-Day Streak',desc:'7 consecutive days',earned:true},
+ {icon:'🌳',title:'DSA Champion',desc:'90%+ on DSA quiz',earned:true},
+ {icon:'⭐',title:'Star Coder',desc:'Top 5 leaderboard',earned:true},
+ {icon:'🐍',title:'Pythonista',desc:'Completed Python course',earned:true},
+ {icon:'⚡',title:'JS Wizard',desc:'Complete JS course',earned:false},
+ {icon:'☕',title:'Java Master',desc:'95%+ on Java quiz',earned:false},
+ {icon:'⚙️',title:'C++ Expert',desc:'Complete C++ course',earned:false},
+ {icon:'🎯',title:'Speed Coder',desc:'Finish lesson < 10 min',earned:false},
+ {icon:'💯',title:'Perfect Score',desc:'100% on any quiz',earned:false},
+ {icon:'👑',title:'#1 Rank',desc:'Reach position 1',earned:false},
+ {icon:'🌟',title:'Polyglot Dev',desc:'Progress in 5+ languages',earned:false},
+];
+
+const STUDENTS = [
+ {id:1,name:'Alex Johnson',grade:'10th',av:'🧑‍💻',streak:7,xp:3450,lv:8},
+ {id:2,name:'Maria Chen',grade:'11th',av:'👩‍🔬',streak:14,xp:5210,lv:12},
+ {id:3,name:'Liam Park',grade:'9th',av:'🧑‍🎨',streak:3,xp:1780,lv:5},
+ {id:4,name:'Sofia Reyes',grade:'12th',av:'👩‍💼',streak:21,xp:7830,lv:18},
+ {id:5,name:'Noah Kim',grade:'10th',av:'🧑‍🏫',streak:5,xp:2640,lv:7},
+];
+
+const NOTIFS = [
+ {msg:'🏆 You earned "Python Pro" badge!',t:'2h ago',unread:true},
+ {msg:'⚡ New JavaScript quiz available — Test ES6 concepts',t:'4h ago',unread:true},
+ {msg:'🤖 AI detected a gap in your Graph algorithms',t:'1d ago',unread:false},
+ {msg:'👏 Maria overtook you on the leaderboard',t:'2d ago',unread:false},
+];
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let state = {
+  role: null,
+  view: 'dashboard',
+  activeCourse: null,
+  activeLesson: null,
+  lessonIdx: 0,
+  activeQuiz: null,
+  quizState: null,
+  quizTimer: 0,
+  timerInterval: null,
+  noteSubj: 'DSA',
+  noteTopicIdx: 0,
+  aiTopic: 'General',
+  aiMsgs: [{role:'assistant',content:"👋 Hi! I'm your AdaptIQ AI Tutor, powered by Claude AI.\n\nI can help you master:\n• 🐍 Python — fundamentals, data science, ML\n• ⚡ JavaScript — ES6+, async, DOM, frameworks\n• ☕ Java — OOP, collections, Spring Boot\n• ⚙️ C++ — pointers, STL, systems programming\n• 🌳 DSA — algorithms, complexity, patterns\n• 📐 Mathematics — calculus, algebra, discrete math\n• 🏗️ System Design — architecture, scalability\n\nAsk me to explain concepts, debug code, quiz you, or give you practice problems!",time:'now'}],
+  aiLoading: false,
+  quickAiReply: '',
+  lessonNotes: {},
+  liveEvents: [
+   {c:'#2f9e44',t:'Sofia Reyes completed DSA: Dynamic Programming',tm:'Just now'},
+   {c:'#3b5bdb',t:'New student enrolled: Jordan Lee — JavaScript',tm:'1m ago'},
+   {c:'#f0b429',t:'Quiz submitted: JS ES6 — score: 88%',tm:'3m ago'},
+   {c:'#7950f2',t:'AI generated new Java learning path for Noah Kim',tm:'5m ago'},
+  ],
+};
+
+// ═══════════════════════════════════════════════════════
+// AUTH FUNCTIONS
+// ═══════════════════════════════════════════════════════
+function showAuth(tab){
+  nav('pg-landing');
+  switchTab(tab);
+}
+function switchTab(tab){
+  document.getElementById('form-login').style.display = tab==='login'?'block':'none';
+  document.getElementById('form-register').style.display = tab==='register'?'block':'none';
+  document.getElementById('tab-login').classList.toggle('on', tab==='login');
+  document.getElementById('tab-register').classList.toggle('on', tab==='register');
+}
+function handleLogin(){
+  const email = document.getElementById('li-email').value.trim();
+  const pass = document.getElementById('li-pass').value.trim();
+  const err = document.getElementById('login-err');
+  if(!email||!pass){err.textContent='Please enter email and password.';err.classList.add('show');return;}
+  const res = DB.login(email,pass);
+  if(!res.ok){err.textContent=res.msg;err.classList.add('show');return;}
+  err.classList.remove('show');
+  currentUser = res.user;
+  launchApp(res.user.role, res.user);
+}
+function handleRegister(){
+  const fn=document.getElementById('r-fn').value.trim();
+  const ln=document.getElementById('r-ln').value.trim();
+  const em=document.getElementById('r-em').value.trim();
+  const role=document.getElementById('r-role').value;
+  const pw=document.getElementById('r-pw').value;
+  const pw2=document.getElementById('r-pw2').value;
+  const terms=document.getElementById('r-terms').checked;
+  const err=document.getElementById('reg-err');
+  const suc=document.getElementById('reg-suc');
+  err.classList.remove('show'); suc.classList.remove('show');
+  if(!fn||!ln||!em||!pw){err.textContent='Please fill all required fields.';err.classList.add('show');return;}
+  if(pw.length<8){err.textContent='Password must be at least 8 characters.';err.classList.add('show');return;}
+  if(pw!==pw2){err.textContent='Passwords do not match.';err.classList.add('show');return;}
+  if(!terms){err.textContent='Please accept the Terms of Service.';err.classList.add('show');return;}
+  const res = DB.register(fn,ln,em,pw,role);
+  if(!res.ok){err.textContent=res.msg;err.classList.add('show');return;}
+  suc.textContent=`✓ Account created for ${fn}! Signing you in...`;suc.classList.add('show');
+  setTimeout(()=>{DB.login(em,pw);currentUser=DB.session;launchApp(role,currentUser);},1200);
+}
+function loginAs(role){
+  const demos={student:{email:'alex@adaptiq.edu',password:'password123'},teacher:{email:'teacher@adaptiq.edu',password:'teacher123'},admin:{email:'admin@adaptiq.edu',password:'admin123'}};
+  const d=demos[role];
+  const res=DB.login(d.email,d.password);
+  currentUser=res.user;
+  launchApp(role,res.user);
+}
+function launchApp(role, user){
+  nav('');
+  if(role==='student'){
+    document.getElementById('app-student').classList.add('on');
+    // Update sidebar
+    const sb = document.getElementById('sb-name');
+    if(sb) sb.textContent = (user.fn||'Alex')+' '+(user.ln||'Johnson');
+    buildStudentView('dashboard');
+  } else if(role==='teacher'){
+    document.getElementById('app-teacher').classList.add('on');
+    buildTeacherDash();
+  } else {
+    document.getElementById('app-admin').classList.add('on');
+    buildAdminDash();
+    startLiveEvents();
+  }
+  state.role = role;
+  buildNotifs();
+}
+function logout(){
+  DB.logout();
+  currentUser=null;
+  ['app-student','app-teacher','app-admin'].forEach(id=>document.getElementById(id).classList.remove('on'));
+  state.quizState=null; clearInterval(state.timerInterval);
+  nav('pg-landing');
+}
+function nav(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  if(id) document.getElementById(id)?.classList.add('on');
+}
+
+// ═══════════════════════════════════════════════════════
+// STUDENT NAVIGATION
+// ═══════════════════════════════════════════════════════
+function showView(v){
+  state.view=v;
+  document.querySelectorAll('.sb-item').forEach(el=>{el.classList.remove('on');});
+  const niMap={dashboard:'ni-dashboard',courses:'ni-courses',modules:'ni-courses',lesson:'ni-courses',quizzes:'ni-quizzes',notes:'ni-notes','ai-assistant':'ni-ai-assistant',analytics:'ni-analytics',achievements:'ni-achievements',leaderboard:'ni-leaderboard'};
+  const ni=document.getElementById(niMap[v]);
+  if(ni) ni.classList.add('on');
+  buildStudentView(v);
+}
+function buildStudentView(v){
+  const el = document.getElementById('main-student');
+  if(!el) return;
+  const views = {
+    dashboard: buildDashboard,
+    courses: buildCourses,
+    modules: buildModules,
+    lesson: buildLesson,
+    quizzes: buildQuizzes,
+    notes: buildNotes,
+    'ai-assistant': buildAIAssistant,
+    analytics: buildAnalytics,
+    achievements: buildAchievements,
+    leaderboard: buildLeaderboard,
+  };
+  if(views[v]) el.innerHTML = views[v]();
+  postRender(v);
+}
+
+// ═══════════════════════════════════════════════════════
+// COMPONENT BUILDERS
+// ═══════════════════════════════════════════════════════
+function topbar(title,sub,rightHTML=''){
+  return `<div class="m-topbar"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div><div class="tb-r">${rightHTML}</div></div>`;
+}
+function kpiCard(icon,val,lbl,chg,up=true,ki='ki-b',kc='kc-b'){
+  return `<div class="kpi-c ${kc}"><div class="kpi-top"><div class="kpi-ico ${ki}">${icon}</div><span class="kpi-chg ${up?'up':'dn'}">${chg}</span></div><div class="kpi-val">${val}</div><div class="kpi-lbl">${lbl}</div></div>`;
+}
+function smallBar(pct,color){return `<div class="pt"><div class="pf" style="width:${pct}%;background:${color};"></div></div>`;}
+
+// DASHBOARD
+function buildDashboard(){
+  const hr=new Date().getHours();
+  const greet=hr<12?'morning':hr<17?'afternoon':'evening';
+  const nm=(currentUser?.fn||'Alex');
+  return `
+  ${topbar(`Good ${greet}, ${nm}! 👋`,'Here\'s your learning overview for today',`
+    <div class="srch"><span>🔍</span><input placeholder="Search courses..."/></div>
+    <div class="notif-btn" onclick="toggleNotif()">🔔<div class="n-pip"></div></div>`)}
+  <div class="kpi4 fu">
+    ${kpiCard('💻','7','Active Courses','+2 this month',true,'ki-b','kc-b')}
+    ${kpiCard('⭐','78%','Avg Score','↑4% this week',true,'ki-g','kc-g')}
+    ${kpiCard('⏱️','21h','Study Time','+6h vs last month',true,'ki-v','kc-v')}
+    ${kpiCard('🏆','#4','Class Rank','↑2 positions',true,'ki-o','kc-o')}
+  </div>
+  <div class="two-col fu d2">
+    <div style="display:flex;flex-direction:column;gap:15px;">
+      <div class="card">
+        <div class="card-hd"><span class="card-title">📚 My Courses</span><span class="card-act" onclick="showView('courses')">View All →</span></div>
+        ${COURSES.map(c=>`
+        <div onclick="state.activeCourse=COURSES.find(x=>x.id==='${c.id}');showView('modules');" style="display:flex;align-items:center;gap:11px;padding:11px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;" onmouseenter="this.style.background='var(--bg)'" onmouseleave="this.style.background=''">
+          <div style="width:38px;height:38px;border-radius:9px;background:${c.bg};display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">${c.icon}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:.83rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px;">${c.title}</div>
+            <div style="font-size:.7rem;color:var(--muted);margin-bottom:5px;">${c.progress}% complete · ${c.diff}</div>
+            ${smallBar(c.progress,c.color)}
+          </div>
+          <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.97rem;color:${c.color};flex-shrink:0;text-align:right;">${c.score}%<span style="display:block;font-size:.63rem;font-weight:500;color:var(--muted);">score</span></div>
+        </div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="card-title">📊 Weekly Activity</span><span class="card-act">7 days</span></div>
+        <div style="padding:10px 14px 14px;display:flex;align-items:flex-end;gap:5px;height:106px;">
+          ${[{d:'Mon',m:45,c:'#3b5bdb'},{d:'Tue',m:32,c:'#7950f2'},{d:'Wed',m:62,c:'#0c8599'},{d:'Thu',m:22,c:'#2f9e44'},{d:'Fri',m:55,c:'#e67700'},{d:'Sat',m:40,c:'#c2255c'},{d:'Sun',m:36,c:'#0c8599'}].map(b=>`
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:100%;height:${b.m/62*80}px;background:${b.c};border-radius:4px 4px 0 0;opacity:.8;min-height:3px;transition:height .8s;"></div>
+            <span style="font-size:.61rem;color:var(--muted);font-weight:500;">${b.d}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-hd"><span class="card-title">🧩 Due Quizzes</span><span class="bdg b-r">6 available</span></div>
+        <div style="padding:8px 0 4px;">
+          ${QUIZZES.slice(0,4).map(q=>`
+          <div onclick="state.activeQuiz=QUIZZES.find(x=>x.id==='${q.id}');resetQuiz();showView('quizzes');" style="display:flex;align-items:center;gap:9px;margin:0 11px 8px;padding:11px;border-radius:9px;border:1.5px solid var(--border);background:var(--bg);cursor:pointer;transition:all .2s;" onmouseenter="this.style.borderColor='${q.color}';this.style.background='white'" onmouseleave="this.style.borderColor='var(--border)';this.style.background='var(--bg)'">
+            <div style="width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;background:white;">${q.icon}</div>
+            <div><div style="font-weight:700;font-size:.8rem;">${q.title}</div><div style="font-size:.69rem;color:var(--muted);margin-top:1px;">${q.qs.length} questions · ${q.subj}</div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="card-title">🤖 AI Recommendations</span><span class="card-act" onclick="showView('ai-assistant')">Ask AI →</span></div>
+        <div style="padding:9px 0 5px;">
+          ${[{i:'🔄',t:'Review: Linked Lists',r:'Scored 65% on last attempt',pc:'var(--red)',pb:'var(--red-lt)'},
+             {i:'⚡',t:'Next: BST & Graphs',r:'Mastered stacks — move forward!',pc:'var(--orange)',pb:'var(--orange-lt)'},
+             {i:'🌟',t:'Challenge: DP Problems',r:'Your recursion skills are strong',pc:'var(--green)',pb:'var(--green-lt)'}].map(r=>`
+          <div style="margin:0 12px 7px;padding:10px 12px;border:1.5px solid var(--border);border-radius:9px;background:var(--bg);cursor:pointer;transition:all .18s;" onmouseenter="this.style.borderColor='var(--blue)';this.style.background='white'" onmouseleave="this.style.borderColor='var(--border)';this.style.background='var(--bg)'">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <span style="font-size:.97rem;">${r.i}</span>
+              <span style="font-weight:700;font-size:.79rem;flex:1;">${r.t}</span>
+              <span style="font-size:.63rem;font-weight:700;padding:2px 6px;border-radius:4px;color:${r.pc};background:${r.pb};">AI</span>
+            </div>
+            <div style="font-size:.72rem;color:var(--muted);line-height:1.5;">${r.r}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="card-title">🏆 Leaderboard</span><span class="card-act" onclick="showView('leaderboard')">Full →</span></div>
+        ${[...STUDENTS].sort((a,b)=>b.xp-a.xp).map((s,i)=>`
+        <div style="display:flex;align-items:center;gap:9px;padding:9px 15px;background:${s.id===1?'var(--blue-lt)':'white'};border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;" onmouseenter="if(${s.id}!==1)this.style.background='var(--bg)'" onmouseleave="if(${s.id}!==1)this.style.background=''">
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.87rem;width:18px;text-align:center;color:${['#d97706','#9aaac5','#cd7f32','var(--muted)','var(--muted)'][i]};">${['🥇','🥈','🥉','4.','5.'][i]}</span>
+          <span style="font-size:1.1rem;">${s.av}</span>
+          <span style="flex:1;font-size:.81rem;font-weight:600;">${s.name}${s.id===1?'<span style="font-size:.59rem;background:var(--blue-lt);color:var(--blue);padding:1px 5px;border-radius:3px;margin-left:5px;font-weight:700;">You</span>':''}</span>
+          <span style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:700;font-size:.78rem;color:var(--blue);">${s.xp.toLocaleString()} XP</span>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+// COURSES
+function buildCourses(){
+  return `${topbar('My Courses 📚','All enrolled courses and modules')}
+  <div class="course-grid fu">
+    ${COURSES.map(c=>`
+    <div class="cc" onclick="state.activeCourse=COURSES.find(x=>x.id==='${c.id}');showView('modules');">
+      <div class="cc-top" style="background:${c.bg};">
+        ${c.icon}
+        <span style="position:absolute;top:10px;right:10px;background:${c.color};color:white;border-radius:5px;padding:2px 8px;font-size:.64rem;font-weight:700;">${c.diff}</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-subj-tag" style="color:${c.color};">${c.subj}</div>
+        <div class="cc-title">${c.title}</div>
+        <div class="cc-desc">${c.modules.length} modules covering core concepts with real examples and AI tutoring</div>
+        <div style="display:flex;gap:11px;font-size:.7rem;color:var(--muted);margin-bottom:10px;">
+          <span>📖 ${c.modules.length} modules</span><span>👥 ${c.enrolled}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:.69rem;margin-bottom:4px;font-weight:600;"><span style="color:var(--muted);">Progress</span><span style="color:${c.color};">${c.progress}%</span></div>
+        ${smallBar(c.progress,c.color)}
+      </div>
+      <div class="cc-foot">
+        <span style="font-size:.74rem;color:var(--muted);">Score: <strong style="color:${c.color};">${c.score}%</strong></span>
+        <button style="background:${c.color};color:white;border:none;padding:6px 14px;border-radius:7px;font-size:.75rem;font-weight:700;cursor:pointer;">Open →</button>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// MODULES
+function buildModules(){
+  const c = state.activeCourse;
+  if(!c) return buildCourses();
+  return `${topbar(c.title,`${c.subj} · ${c.modules.length} modules`,`<button class="btn-o" onclick="showView('courses')" style="font-size:.8rem;padding:7px 14px;">← Back</button>`)}
+  <div style="background:white;border:1.5px solid var(--border);border-radius:var(--r3);padding:20px;margin-bottom:16px;" class="fu">
+    <div style="font-size:.72rem;color:var(--muted);margin-bottom:8px;"><span onclick="showView('courses')" style="color:var(--blue);cursor:pointer;">Courses</span> / ${c.title}</div>
+    <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.45rem;font-weight:800;margin-bottom:10px;color:var(--text);">${c.icon} ${c.title}</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      ${[['📖',c.modules.length+' modules'],['👥',c.enrolled+' enrolled'],['⭐',c.score+'% avg score'],['📊',c.diff]].map(([ic,tx])=>`<span style="font-size:.74rem;color:var(--muted);display:flex;align-items:center;gap:4px;">${ic} ${tx}</span>`).join('')}
+    </div>
+  </div>
+  <div class="fu d1">
+    ${c.modules.map((m,i)=>`
+    <div class="mod-item ${m.done?'done':m.active?'active-mod':''}" onclick="state.activeLesson=state.activeCourse.modules[${i}];state.lessonIdx=${i};state.quickAiReply='';showView('lesson');">
+      <div class="mod-num" style="background:${m.done?'var(--green)':m.active?c.color:'var(--border2)'};">${m.done?'✓':i+1}</div>
+      <div style="flex:1;"><div style="font-weight:600;font-size:.85rem;color:var(--text);">${m.title}</div><div style="font-size:.7rem;color:var(--muted);margin-top:2px;">⏱ ${m.dur}</div></div>
+      ${m.done?'<span class="bdg b-g">Done</span>':m.active?`<span class="bdg b-b" style="color:${c.color};background:${c.bg};">In Progress</span>`:'<span class="bdg b-gr">Not Started</span>'}
+      <span style="color:var(--muted2);font-size:.85rem;">→</span>
+    </div>`).join('')}
+  </div>`;
+}
+
+// LESSON
+function buildLesson(){
+  const c = state.activeCourse;
+  const m = state.activeLesson;
+  if(!c||!m) return buildModules();
+  const key = `${c.id}-${m.id}`;
+  const notes = state.lessonNotes[key] || [];
+  const mods = c.modules;
+  return `${topbar(m.title,`${c.title} · ${m.dur}`,`<button class="btn-o" onclick="showView('modules')" style="font-size:.8rem;padding:7px 14px;">← Modules</button>`)}
+  <div class="lesson-layout fu">
+    <div class="lesson-body">
+      <div style="font-size:.71rem;color:var(--muted);margin-bottom:10px;"><span onclick="showView('courses')" style="color:var(--blue);cursor:pointer;">Courses</span> / <span onclick="showView('modules')" style="color:var(--blue);cursor:pointer;">${c.title}</span> / ${m.title}</div>
+      <h1 class="lesson-h1">${m.title}</h1>
+      <div class="lc-content">${m.content||`<p>Lesson content for <strong>${m.title}</strong>. Click "Ask AI" in the sidebar to get a detailed explanation of this topic from Claude AI!</p>`}</div>
+      <div class="lesson-nav">
+        <button class="l-nav-btn" onclick="if(state.lessonIdx>0){state.activeLesson=state.activeCourse.modules[state.lessonIdx-1];state.lessonIdx--;state.quickAiReply='';buildStudentView('lesson');}" ${state.lessonIdx===0?'disabled':''}>← Previous</button>
+        <span style="font-size:.75rem;color:var(--muted);">${state.lessonIdx+1} / ${mods.length}</span>
+        <button class="l-nav-btn primary" onclick="if(state.lessonIdx<state.activeCourse.modules.length-1){state.activeLesson=state.activeCourse.modules[state.lessonIdx+1];state.lessonIdx++;state.quickAiReply='';buildStudentView('lesson');}else{showView('modules');}">
+          ${state.lessonIdx<mods.length-1?'Next Lesson →':'Complete Module ✓'}
+        </button>
+      </div>
+    </div>
+    <div class="note-sidebar-panel">
+      <div class="card">
+        <div class="card-hd"><span class="card-title">📝 My Notes</span><span class="bdg b-b">${notes.length}</span></div>
+        <div class="notes-sticky-list" id="note-list-${key}">
+          ${notes.length===0?'<div style="text-align:center;color:var(--muted2);font-size:.75rem;padding:14px 0;">No notes yet!</div>':''}
+          ${notes.map((n,i)=>`<div class="sticky-note">${n.text}<span class="sticky-del" onclick="deleteNote('${key}',${i})">✕</span><div style="font-size:.63rem;color:var(--muted2);margin-top:4px;">${n.time}</div></div>`).join('')}
+        </div>
+        <div class="notes-add-area">
+          <textarea id="note-inp" placeholder="Add a note..."></textarea>
+          <button class="add-note-btn" onclick="addNote('${key}')">+ Add Note</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="card-title">🤖 Quick AI Help</span></div>
+        <div class="quick-ai-panel">
+          <div class="quick-ai-reply ${state.quickAiReply?'has-reply':''}" id="quick-ai-out">${state.quickAiReply||'Ask anything about this lesson.'}</div>
+          <div class="quick-ai-inp-row">
+            <input class="quick-ai-inp" id="quick-ai-inp" placeholder="Ask AI..." onkeydown="if(event.key==='Enter')quickAsk()"/>
+            <button class="quick-ai-send" onclick="quickAsk()">Ask</button>
+          </div>
+          <div class="ai-quick-sugs">
+            ${['Explain this','Give example','Why important?'].map(s=>`<div class="ai-qs" onclick="document.getElementById('quick-ai-inp').value='${s}'">${s}</div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// QUIZZES
+function buildQuizzes(){
+  if(state.quizState?.done) return buildResults();
+  if(state.quizState && !state.quizState.done) return buildActiveQuiz();
+  return `${topbar('Quiz Engine 🧩','Subject-specific adaptive quizzes with AI explanations')}
+  <div class="quiz-grid fu">
+    ${QUIZZES.map(q=>`
+    <div class="qz-card" onclick="state.activeQuiz=QUIZZES.find(x=>x.id==='${q.id}');resetQuiz();buildStudentView('quizzes');">
+      <div class="qz-stripe" style="background:${q.stripe};"></div>
+      <div class="qz-icon">${q.icon}</div>
+      <div class="qz-subj" style="color:${q.color};">${q.subj}</div>
+      <div class="qz-title">${q.title}</div>
+      <div class="qz-meta">${q.qs.length} questions · Adaptive · AI-explained</div>
+      <div class="qz-tags"><span class="qz-tag">AI-Graded</span><span class="qz-tag">Explanations</span><span class="qz-tag">Timed</span></div>
+      <div class="qz-start">Start Quiz →</div>
+    </div>`).join('')}
+  </div>`;
+}
+function buildActiveQuiz(){
+  const q = state.activeQuiz;
+  const s = state.quizState;
+  const curr = q.qs[s.qIdx];
+  const total = q.qs.length;
+  const mins = Math.floor(state.quizTimer/60);
+  const secs = (state.quizTimer%60).toString().padStart(2,'0');
+  return `<div class="quiz-wrap fu">
+    <div class="q-prog-row">
+      <span class="q-cnt">${s.qIdx+1} / ${total}</span>
+      <div class="q-prog-bar"><div class="q-prog-fill" style="width:${((s.qIdx+1)/total)*100}%;"></div></div>
+      <span class="q-timer">⏱ ${mins}:${secs}</span>
+    </div>
+    <div class="q-box">
+      <div class="q-subj-tag" style="color:${q.color};">${q.subj}</div>
+      <div class="q-num">Question ${s.qIdx+1}</div>
+      <div class="q-txt">${curr.q}</div>
+      <div class="opts">
+        ${curr.opts.map((opt,i)=>{
+          let cls='';
+          if(s.selected!==null){cls=i===curr.ans?'cor':i===s.selected?'wrg':'';}
+          else if(s.selected===i){cls='sel';}
+          return `<button class="opt ${cls} ${s.selected!==null?'dis':''}" onclick="pickAnswer(${i})" id="opt-${i}">
+            <span class="opt-l">${['A','B','C','D'][i]}</span>${opt}
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="exp-blk ${s.selected!==null?'show':''}" id="exp-block">
+        <div class="exp-lbl">💡 AI Explanation</div>
+        <div class="exp-txt">${curr.exp}</div>
+      </div>
+    </div>
+    <div class="q-foot">
+      <button class="hint-btn" onclick="alert('🤖 AI Hint: Focus on the fundamental definition of this concept.')">🤖 Get Hint</button>
+      <button class="next-btn ${s.selected!==null?'on':''}" id="next-btn" onclick="nextQuestion()">
+        ${s.qIdx===total-1?'Submit Quiz ✓':'Next →'}
+      </button>
+    </div>
+  </div>`;
+}
+function buildResults(){
+  const q = state.activeQuiz;
+  const s = state.quizState;
+  const correct = s.answers.filter((a,i)=>a===q.qs[i].ans).length;
+  const score = Math.round(correct/q.qs.length*100);
+  return `<div class="quiz-wrap fu" style="max-width:680px;">
+    <div style="text-align:center;padding:28px 0 20px;">
+      <div class="res-ring" style="border-color:${score>=70?'var(--green-md)':'#ffc9c9'};">
+        <div class="res-pct" style="color:${score>=70?'var(--blue)':'var(--red)'};">${score}%</div>
+        <div class="res-lbl-sm">Score</div>
+      </div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.55rem;font-weight:800;margin-bottom:5px;">${score>=90?'🌟 Excellent!':score>=70?'👍 Good Job!':score>=50?'📚 Keep Practicing':'💪 Don\'t Give Up!'}</h2>
+      <p style="font-size:.86rem;color:var(--muted);">You got ${correct} out of ${q.qs.length} correct</p>
+    </div>
+    <div class="card" style="margin-bottom:14px;">
+      <div class="card-hd"><span class="card-title">📋 Question Breakdown</span></div>
+      <div style="padding:14px;">
+        ${q.qs.map((qz,i)=>{const ok=s.answers[i]===qz.ans;return `
+        <div style="display:flex;gap:10px;padding:11px;border-radius:8px;margin-bottom:7px;background:${ok?'var(--green-lt)':'var(--red-lt)'};border:1px solid ${ok?'var(--green-md)':'#ffc9c9'};">
+          <span style="font-size:.94rem;flex-shrink:0;margin-top:1px;">${ok?'✅':'❌'}</span>
+          <div><div style="font-size:.8rem;font-weight:600;margin-bottom:2px;">Q${i+1}: ${qz.q}</div>
+          <div style="font-size:.72rem;color:var(--muted);">${ok?'Correct!':'Your: '+qz.opts[s.answers[i]]||'N/A'}</div>
+          <div style="font-size:.72rem;color:var(--teal);margin-top:2px;font-weight:600;">${qz.exp}</div></div>
+        </div>`}).join('')}
+      </div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--blue-lt),#f3f0ff);border:1.5px solid var(--blue-md);border-radius:var(--r3);padding:18px;margin-bottom:16px;">
+      <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:var(--blue);margin-bottom:8px;">🤖 AI Performance Analysis</div>
+      <p style="font-size:.83rem;color:var(--text2);line-height:1.72;margin:0;">You scored <strong>${score}%</strong> (${correct}/${q.qs.length}) on "${q.title}". ${score>=80?' Excellent! You demonstrate strong understanding. Consider advancing to harder material.':' Review the explanations above. Focus on areas you missed and practice similar problems.'} Ask the AI Assistant for targeted practice on weak areas.</p>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;">
+      <button class="btn-p" onclick="showView('dashboard')">Back to Dashboard</button>
+      <button class="btn-o" onclick="resetQuiz();buildStudentView('quizzes');">Retake Quiz</button>
+      <button class="btn-o" onclick="showView('ai-assistant')">🤖 Ask AI</button>
+    </div>
+  </div>`;
+}
+
+// REFERENCE NOTES
+function buildNotes(){
+  const subjects = Object.keys(REF_NOTES);
+  const topics = REF_NOTES[state.noteSubj];
+  const topic = topics[state.noteTopicIdx];
+  return `${topbar('Reference Notes 📝','Comprehensive study guides for every subject',`<button class="btn-p" onclick="showView('ai-assistant')" style="font-size:.8rem;padding:8px 15px;">🤖 Ask AI</button>`)}
+  <div class="notes-layout fu">
+    <div class="notes-sb">
+      ${subjects.map(s=>`
+      <div class="ns-subj-hd">${s}</div>
+      ${REF_NOTES[s].map((t,i)=>`<div class="ns-item ${state.noteSubj===s&&state.noteTopicIdx===i?'on':''}" onclick="state.noteSubj='${s}';state.noteTopicIdx=${i};buildStudentView('notes');">${t.title}</div>`).join('')}
+      `).join('')}
+    </div>
+    <div class="note-view">
+      <h2>${topic.title}</h2>
+      <div class="nv-meta"><span class="bdg b-b">${state.noteSubj}</span><span class="bdg b-g">Reference</span></div>
+      <div class="lc-content">${topic.content}</div>
+      <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;">
+        <button class="btn-p" onclick="state.aiMsgs.push({role:'user',content:'Explain: ${topic.title.replace(/'/g,"\\'")}',time:'now'});showView('ai-assistant');" style="font-size:.8rem;padding:8px 16px;">🤖 Ask AI to Explain</button>
+        <button class="btn-o" onclick="const q=QUIZZES.find(x=>x.subj==='${state.noteSubj}'||x.subj.includes('${state.noteSubj.split(' ')[0]}'));if(q){state.activeQuiz=q;resetQuiz();showView('quizzes');}else{showView('quizzes');}" style="font-size:.8rem;padding:8px 16px;">🧩 Take Quiz</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// AI ASSISTANT
+function buildAIAssistant(){
+  const topics = ['General','Python','JavaScript','Java','C++','TypeScript','DSA','Web Dev','System Design','Debugging Help'];
+  const sugs = {
+    General:['What is time complexity?','Explain OOP with examples','What is a closure?','Compiled vs interpreted languages?'],
+    Python:['Explain list comprehensions','What are decorators in Python?','How does pandas groupby work?','Explain generators vs iterators'],
+    JavaScript:['Explain closures with example','Async/await vs Promises?','What is event bubbling vs capturing?','Explain the JS event loop'],
+    Java:['Explain Java OOP pillars','ArrayList vs LinkedList performance?','Checked vs unchecked exceptions?','How do Java streams work?'],
+    'C++':['Pointers vs references explained','What is RAII in C++?','Explain smart pointers with examples','Templates vs generics'],
+    TypeScript:['Interface vs Type alias?','Explain generics with examples','What are utility types?','Structural vs nominal typing'],
+    DSA:['Explain BFS vs DFS with code','What is dynamic programming?','How does quicksort work?','When to use hash table vs BST?'],
+    'Web Dev':['Flexbox vs CSS Grid?','React useState vs useReducer?','What is the virtual DOM?','REST vs GraphQL explained'],
+    'System Design':['Design a URL shortener','Explain REST vs GraphQL','What is load balancing?','Database sharding explained'],
+    'Debugging Help':['How to debug a memory leak?','Common Python errors explained','JS undefined vs null errors','How to use Chrome DevTools?'],
+  };
+  return `${topbar('AI Assistant 🤖','Powered by Claude AI — Your personal coding tutor')}
+  <div class="ai-layout" style="height:calc(100vh - 140px);" class="fu">
+    <div class="ai-topics-panel">
+      <div class="ns-subj-hd">Topics</div>
+      ${topics.map(t=>`<div class="ai-topic-item ${state.aiTopic===t?'on':''}" onclick="state.aiTopic='${t}';buildStudentView('ai-assistant');">
+        ${{General:'🌐',Python:'🐍',JavaScript:'⚡',Java:'☕','C++':'⚙️',TypeScript:'🔷',DSA:'🌳','Web Dev':'🌐','System Design':'🏗️','Debugging Help':'🐛'}[t]||'💻'} ${t}
+      </div>`).join('')}
+    </div>
+    <div class="ai-chat-panel">
+      <div class="ai-chat-hd">
+        <div class="ai-av">🤖</div>
+        <div><div class="ai-nm">AdaptIQ AI Tutor <span style="background:linear-gradient(135deg,#3b5bdb,#7950f2);color:white;font-size:.6rem;padding:2px 7px;border-radius:4px;font-weight:700;margin-left:5px;">Claude</span></div><div class="ai-status">🟢 Online · Topic: ${state.aiTopic}</div></div>
+        <button onclick="state.aiMsgs=[{role:'assistant',content:'Chat cleared! How can I help?',time:'now'}];buildStudentView('ai-assistant');" style="margin-left:auto;background:var(--bg);border:1.5px solid var(--border);border-radius:7px;padding:5px 11px;font-size:.71rem;font-weight:600;color:var(--muted);cursor:pointer;">Clear</button>
+      </div>
+      <div class="ai-msgs" id="ai-msgs-cont">
+        ${state.aiMsgs.map(m=>`
+        <div class="msg ${m.role==='user'?'user':''}">
+          <div class="msg-av ${m.role==='assistant'?'msg-av-ai':'msg-av-u'}">${m.role==='assistant'?'🤖':'👤'}</div>
+          <div class="msg-bubble ${m.role==='assistant'?'bubble-ai':'bubble-u'}">${formatAIMsg(m.content)}</div>
+        </div>`).join('')}
+        ${state.aiLoading?`<div class="msg"><div class="msg-av msg-av-ai">🤖</div><div class="typing-dots"><span></span><span></span><span></span></div></div>`:''}
+      </div>
+      <div class="ai-sugs">
+        ${(sugs[state.aiTopic]||sugs.General).map(s=>`<div class="ai-sug" onclick="document.getElementById('ai-inp').value='${s.replace(/'/g,"\\'")}'">${s}</div>`).join('')}
+      </div>
+      <div class="ai-inp-row">
+        <textarea class="ai-inp" id="ai-inp" rows="1" placeholder="Ask anything — Python, JavaScript, Java, C++, DSA, algorithms..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI();}">${state.aiMsgs.length>1&&state.aiMsgs[state.aiMsgs.length-1].role==='user'?'':''}</textarea>
+        <button class="ai-send" onclick="sendAI()" title="Send message (Enter)">➤</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ANALYTICS
+function buildAnalytics(){
+  return `${topbar('My Analytics 📈','Detailed performance insights')}
+  <div class="kpi4 fu">
+    ${kpiCard('📅','28','Days Active','+2 this month',true,'ki-b','kc-b')}
+    ${kpiCard('✅','47','Quizzes Done','+5 this week',true,'ki-g','kc-g')}
+    ${kpiCard('📖','23','Lessons Read','+8 this month',true,'ki-v','kc-v')}
+    ${kpiCard('🎯','82%','Accuracy Rate','+3% vs last month',true,'ki-o','kc-o')}
+  </div>
+  <div class="two-eq fu d2" style="margin-bottom:16px;">
+    <div class="card">
+      <div class="card-hd"><span class="card-title">🧠 Skill Mastery</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:13px;">
+        ${[{n:'Python',v:81,c:'#e67700'},{n:'JavaScript',v:76,c:'#f59f00'},{n:'Algorithms',v:65,c:'#7950f2'},{n:'Data Structures',v:71,c:'#1971c2'},{n:'Java OOP',v:73,c:'#e03131'},{n:'Web Dev',v:80,c:'#0c8599'}].map(s=>`
+        <div style="background:var(--bg);border-radius:9px;padding:11px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-size:.74rem;font-weight:600;color:var(--text2);">${s.n}</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.83rem;color:${s.c};">${s.v}%</span>
+          </div>
+          ${smallBar(s.v,s.c)}
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span class="card-title">📊 Subject Scores</span></div>
+      <div style="padding:16px;">
+        ${[['Python','#e67700',81],['JavaScript','#f59f00',76],['Java','#e03131',73],['C++','#1971c2',68],['DSA','#7950f2',71],['Web Dev','#0c8599',80]].map(([s,c,v])=>`
+        <div style="margin-bottom:11px;">
+          <div style="display:flex;justify-content:space-between;font-size:.73rem;margin-bottom:4px;font-weight:600;">
+            <span style="color:var(--text2);">${s}</span><span style="color:${c};">${v}%</span>
+          </div>
+          ${smallBar(v,c)}
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="card fu d3">
+    <div class="card-hd"><span class="card-title">📅 30-Day Activity Heatmap</span><span class="bdg b-o">🔥 7-day streak</span></div>
+    <div style="padding:16px;display:flex;gap:5px;flex-wrap:wrap;">
+      ${Array.from({length:30},(_,i)=>{const lvl=Math.random();const ops=[.06,.2,.38,.6,.85][Math.floor(lvl*5)];return `<div title="Day ${i+1}" style="width:22px;height:22px;border-radius:4px;background:rgba(59,91,219,${ops});cursor:pointer;transition:transform .12s;" onmouseenter="this.style.transform='scale(1.3)'" onmouseleave="this.style.transform='scale(1)'"></div>`}).join('')}
+    </div>
+  </div>`;
+}
+
+// ACHIEVEMENTS
+function buildAchievements(){
+  return `${topbar('Achievements 🏆',`${ACHIEVEMENTS.filter(a=>a.earned).length} / ${ACHIEVEMENTS.length} earned`)}
+  <div class="ach-grid fu">
+    ${ACHIEVEMENTS.map(a=>`
+    <div class="ach-card ${!a.earned?'locked':''}">
+      <div style="font-size:2rem;margin-bottom:9px;filter:${!a.earned?'grayscale(1)':'none'};">${a.icon}</div>
+      <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.87rem;margin-bottom:5px;">${a.title}</div>
+      <div style="font-size:.74rem;color:var(--muted);margin-bottom:10px;line-height:1.5;">${a.desc}</div>
+      ${a.earned?'<span class="bdg b-g">✓ Earned</span>':'<span class="bdg b-gr">🔒 Locked</span>'}
+    </div>`).join('')}
+  </div>`;
+}
+
+// LEADERBOARD
+function buildLeaderboard(){
+  return `${topbar('Leaderboard 👥','Top performers this week')}
+  <div class="two-col fu">
+    <div class="card">
+      <div class="card-hd"><span class="card-title">🏆 Rankings</span></div>
+      ${[...STUDENTS].sort((a,b)=>b.xp-a.xp).map((s,i)=>`
+      <div style="display:flex;align-items:center;gap:11px;padding:13px 17px;background:${s.id===1?'var(--blue-lt)':'white'};border-bottom:1px solid var(--border);">
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.92rem;width:22px;color:${['#d97706','#9aaac5','#cd7f32','var(--muted)','var(--muted)'][i]};">${['🥇','🥈','🥉','4.','5.'][i]}</span>
+        <span style="font-size:1.25rem;">${s.av}</span>
+        <div style="flex:1;"><div style="font-weight:600;font-size:.83rem;">${s.name}${s.id===1?'<span style="font-size:.61rem;background:var(--blue-lt);color:var(--blue);padding:1px 5px;border-radius:3px;margin-left:5px;font-weight:700;">You</span>':''}</div><div style="font-size:.7rem;color:var(--muted);">${s.grade} · Level ${s.lv} · 🔥${s.streak}</div></div>
+        <div style="text-align:right;"><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.88rem;color:var(--blue);">${s.xp.toLocaleString()} XP</div><div style="font-size:.67rem;color:var(--muted);">Level ${s.lv}</div></div>
+      </div>`).join('')}
+    </div>
+    <div class="card" style="height:fit-content;">
+      <div class="card-hd"><span class="card-title">📊 Your Stats</span></div>
+      <div style="padding:18px;">
+        ${[['🏆','Your Rank','#4 of 147'],['⭐','Total XP','3,450 XP'],['🔥','Streak','7 days'],['📚','Courses','4 active'],['🎯','Accuracy','78%'],['⏱️','Study Time','21h / month']].map(([ic,l,v])=>`
+        <div style="display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--border);">
+          <span style="font-size:1.1rem;">${ic}</span>
+          <span style="flex:1;font-size:.82rem;color:var(--muted);">${l}</span>
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.83rem;">${v}</span>
+        </div>`).join('')}
+        <button class="btn-p" onclick="showView('quizzes')" style="width:100%;margin-top:14px;font-size:.82rem;padding:10px;">📈 Improve Rank</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// TEACHER DASHBOARD
+// ═══════════════════════════════════════════════════════
+function buildTeacherDash(){
+  const el = document.getElementById('main-teacher');
+  if(!el) return;
+  el.innerHTML = `
+  ${topbar('Teacher Dashboard 👩‍🏫','Dr. Sarah Mitchell · Mathematics',`<button class="btn-p" style="font-size:.82rem;padding:8px 16px;">+ Create Quiz</button>`)}
+  <div class="kpi4 fu">
+    ${kpiCard('👥','147','Total Students','+12 this month',true,'ki-b','kc-b')}
+    ${kpiCard('📈','74%','Class Avg Score','+3% this week',true,'ki-g','kc-g')}
+    ${kpiCard('⚠️','8','Need Attention','+2 this week',false,'ki-p','kc-p')}
+    ${kpiCard('✅','89%','Completion Rate','Best ever!',true,'ki-c','kc-c')}
+  </div>
+  <div class="two-col fu d2">
+    <div style="display:flex;flex-direction:column;gap:15px;">
+      <div class="card">
+        <div class="card-hd"><span class="card-title">👥 Student Overview</span><span class="card-act">Export</span></div>
+        <table class="stu-tbl">
+          <thead><tr>${['Student','Progress','Score','Status','AI'].map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>
+            ${STUDENTS.map((s,i)=>{
+              const sc=[84,91,72,95,65][i],prog=[78,91,45,88,32][i];
+              const stat=[['Active','var(--green)'],['Active','var(--green)'],['Idle','var(--orange)'],['Active','var(--green)'],['Offline','var(--muted)']];
+              return `<tr>
+                <td><div style="display:flex;align-items:center;gap:8px;">${s.av}<div><div style="font-weight:600;font-size:.81rem;">${s.name}</div><div style="font-size:.67rem;color:var(--muted);">${s.grade} · 🔥${s.streak}</div></div></div></td>
+                <td style="min-width:110px;"><div style="font-size:.68rem;color:var(--muted);margin-bottom:3px;">${prog}%</div>${smallBar(prog,'#3b5bdb')}</td>
+                <td><span class="bdg ${sc>=85?'b-g':sc>=70?'b-o':'b-r'}">${sc}%</span></td>
+                <td><span class="bdg" style="color:${stat[i][1]};background:${stat[i][1]}20;">${stat[i][0]}</span></td>
+                <td><button onclick="alert('AI Report: ${s.name}\\n\\nScore: ${sc}%\\n${sc>80?'Strengths: Problem Solving\\nRec: Advanced content':'Weakness: Application\\nRec: Review session'}')" style="background:var(--blue-lt);border:1px solid var(--blue-md);border-radius:5px;padding:3px 8px;font-size:.68rem;font-weight:600;color:var(--blue);cursor:pointer;">🤖 View</button></td>
+              </tr>`;}).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="card-title">📊 Score Distribution</span></div>
+        <div style="padding:16px;">
+          ${[['90–100%',18,'var(--green)'],['80–89%',34,'var(--blue)'],['70–79%',42,'var(--orange)'],['60–69%',28,'var(--red)'],['Below 60%',12,'var(--muted)']].map(([l,n,c])=>{const p=(n/147*100).toFixed(0);return `
+          <div style="margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:.71rem;margin-bottom:4px;font-weight:600;">
+              <span>${l}</span><span style="color:${c};">${n} (${p}%)</span>
+            </div>
+            ${smallBar(p,c)}
+          </div>`;}).join('')}
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-hd"><span class="card-title">🤖 AI Alerts</span><span class="bdg b-r">3 urgent</span></div>
+        <div style="padding:8px 0 4px;">
+          ${[{t:'al-h',i:'🚨',tx:'<b>Liam Park</b> hasn\'t logged in for 5 days — quiz due tomorrow',tm:'2h ago'},
+             {t:'al-h',i:'📉',tx:'<b>Noah Kim</b> scored below 50% on last 3 quizzes',tm:'5h ago'},
+             {t:'al-m',i:'⚠️',tx:'4 students struggle with BST & graph problems',tm:'Yesterday'},
+             {t:'al-l',i:'🌟',tx:'<b>Sofia Reyes</b> outperforming — assign advanced DSA content',tm:'2 days ago'}].map(a=>`
+          <div class="al-strip ${a.t}"><span style="font-size:.9rem;flex-shrink:0;">${a.i}</span><div><div style="font-size:.77rem;line-height:1.5;">${a.tx}</div><div style="font-size:.64rem;color:var(--muted);margin-top:2px;">${a.tm}</div></div></div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="card-title">⚡ Quick Actions</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:13px;">
+          ${[['🧩','Create Quiz'],['📝','Assign Work'],['📊','Class Report'],['💬','Message']].map(([ic,lb])=>`
+          <div onclick="alert('${lb}...')" style="background:var(--bg);border:1.5px solid var(--border);border-radius:9px;padding:11px;text-align:center;cursor:pointer;transition:all .18s;" onmouseenter="this.style.borderColor='var(--blue)';this.style.background='var(--blue-lt)'" onmouseleave="this.style.borderColor='var(--border)';this.style.background='var(--bg)'">
+            <div style="font-size:1.2rem;margin-bottom:3px;">${ic}</div>
+            <div style="font-size:.7rem;color:var(--muted);">${lb}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// ADMIN DASHBOARD
+// ═══════════════════════════════════════════════════════
+function buildAdminDash(){
+  const el = document.getElementById('main-admin');
+  if(!el) return;
+  el.innerHTML = `
+  ${topbar('Platform Analytics 📊','AdaptIQ Academy · Real-time overview',`
+    <div style="display:flex;background:white;border:1.5px solid var(--border);border-radius:8px;overflow:hidden;">
+      ${['Today','Week','Month'].map((l,i)=>`<div style="padding:6px 13px;font-size:.74rem;font-weight:600;color:${i===1?'var(--blue)':'var(--muted)'};background:${i===1?'var(--blue-lt)':'white'};cursor:pointer;border-right:${i<2?'1px solid var(--border)':'none'};">${l}</div>`).join('')}
+    </div>`)}
+  <div class="kpi6 fu">
+    ${[['👥','12,847','Total Students','+342','ki-b','kc-b'],['🟢','3,421','Active Today','+12%','ki-g','kc-g'],['✅','48K','Completed','+1.2K','ki-v','kc-v'],['⭐','76.4%','Avg Score','+1.8%','ki-o','kc-o'],['⏱️','284K','Hours Learned','+18K','ki-c','kc-c'],['🤖','94.2%','AI Accuracy','v4.2','ki-p','kc-p']].map(([ic,v,l,ch,ki,kc])=>kpiCard(ic,v,l,ch,true,ki,kc)).join('')}
+  </div>
+  <div class="three-col fu d2" style="margin-bottom:16px;">
+    ${[{i:'📉',t:'DSA Gap Detected',tx:'847 students score below avg in Graph algorithms. AI intervention recommended.',c:'var(--blue)'},
+       {i:'📈',t:'DSA Enrollment +34%',tx:'DSA & Algorithms course grew 34% this month. Consider adding advanced track.',c:'var(--green)'},
+       {i:'🌟',t:'213 Need Challenge',tx:'Top performers complete courses 2× faster. AI recommends accelerated pathways.',c:'var(--violet)'}].map(ins=>`
+    <div class="card" style="padding:16px;">
+      <div style="font-size:1.25rem;margin-bottom:7px;">${ins.i}</div>
+      <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.87rem;margin-bottom:5px;">${ins.t}</div>
+      <div style="font-size:.76rem;color:var(--muted);line-height:1.58;margin-bottom:9px;">${ins.tx}</div>
+      <div style="font-size:.73rem;color:${ins.c};font-weight:700;cursor:pointer;">View Details →</div>
+    </div>`).join('')}
+  </div>
+  <div class="two-eq fu d3" style="margin-bottom:16px;">
+    <div class="card">
+      <div class="card-hd"><span class="card-title">📅 Activity Heatmap</span></div>
+      <div style="padding:14px;">
+        <div style="display:flex;gap:3px;margin-bottom:5px;"><div style="width:26px;"></div>${['6am','9am','12pm','3pm','6pm','9pm'].map(h=>`<div style="width:36px;font-size:.59rem;color:var(--muted2);text-align:center;">${h}</div>`).join('')}</div>
+        ${[['Mon',[1,3,5,5,4,2]],['Tue',[2,4,5,5,4,3]],['Wed',[1,3,4,5,5,4]],['Thu',[2,3,5,5,4,3]],['Fri',[3,4,5,4,3,2]],['Sat',[2,3,2,2,1,1]],['Sun',[1,2,2,1,1,1]]].map(([d,vals])=>`
+        <div style="display:flex;gap:3px;align-items:center;margin-bottom:3px;">
+          <div style="width:26px;font-size:.6rem;color:var(--muted2);text-align:right;">${d}</div>
+          ${vals.map(v=>`<div style="width:36px;height:16px;border-radius:3px;background:rgba(59,91,219,${[.06,.18,.34,.52,.72,.9][v-1]});cursor:pointer;transition:transform .12s;" onmouseenter="this.style.transform='scale(1.3)'" onmouseleave="this.style.transform='scale(1)'"></div>`).join('')}
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span class="card-title">🎯 Learning Funnel</span></div>
+      <div style="padding:16px;">
+        ${[['Registered',12847,'#7950f2'],['Logged In (7d)',8934,'#3b5bdb'],['Started Course',7102,'#0c8599'],['Completed Module',5234,'#2f9e44'],['Took Quiz',4891,'#e67700'],['Course Complete',3421,'#c2255c']].map(([l,n,c])=>{
+          const p=(n/12847*100).toFixed(0);return `
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="width:110px;font-size:.71rem;color:var(--muted);flex-shrink:0;">${l}</div>
+            <div style="flex:1;"><div style="height:22px;border-radius:5px;background:${c};width:${p}%;display:flex;align-items:center;padding:0 7px;min-width:28px;"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.72rem;color:white;">${p}%</span></div></div>
+            <div style="width:48px;text-align:right;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.75rem;color:${c};">${n.toLocaleString()}</div>
+          </div>`;}).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="two-col fu d4">
+    <div class="card">
+      <div class="card-hd"><span class="card-title">📚 Course Engagement</span></div>
+      <table class="stu-tbl">
+        <thead><tr>${['Course','Students','Avg Score','Completion','Trend'].map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+        <tbody>
+          ${COURSES.map((c,i)=>{const sc=[74,81,68,77,72,79,75][i],comp=[89,94,72,85,66,91,78][i],tr=['+12%','+8%','−3%','+5%','−1%','+7%','+14%'][i],tcp=[true,true,false,true,false,true,true][i];return `
+          <tr><td>${c.icon} ${c.title}</td><td style="font-size:.8rem;">${c.enrolled}</td><td><span class="bdg ${sc>=80?'b-g':sc>=70?'b-o':'b-r'}">${sc}%</span></td>
+          <td style="min-width:120px;">${smallBar(comp,c.color)}</td>
+          <td style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.82rem;color:${tcp?'var(--green)':'var(--red)'};">${tr}</td></tr>`;}).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-hd"><span class="card-title">🏆 Subject Performance</span></div>
+        <div style="padding:14px;">
+          ${[['Python','#e67700',77],['JavaScript','#f59f00',74],['Java','#e03131',68],['DSA','#7950f2',81],['C++','#1971c2',65]].map(([s,c,v])=>`
+          <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:.71rem;margin-bottom:4px;font-weight:600;"><span>${s}</span><span style="color:${c};">${v}%</span></div>${smallBar(v,c)}</div>`).join('')}
+        </div>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="card-hd"><span class="card-title">⚡ Live Events</span><span style="width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;"></span></div>
+        <div id="live-events-list">
+          ${state.liveEvents.map(e=>`<div class="lev-row"><div class="lev-dot" style="background:${e.c};"></div><div style="flex:1;"><div style="font-size:.75rem;line-height:1.42;color:var(--text2);">${e.t}</div></div><span style="font-size:.63rem;color:var(--muted2);white-space:nowrap;">${e.tm}</span></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// QUIZ LOGIC
+// ═══════════════════════════════════════════════════════
+function resetQuiz(){
+  clearInterval(state.timerInterval);
+  state.quizState = null;
+  state.quizTimer = 0;
+}
+function startNewQuiz(){
+  if(!state.activeQuiz) return;
+  state.quizState = {qIdx:0, answers:[], done:false, selected:null};
+  state.quizTimer = 0;
+  clearInterval(state.timerInterval);
+  state.timerInterval = setInterval(()=>{
+    state.quizTimer++;
+    const timerEl = document.querySelector('.q-timer');
+    if(timerEl){const m=Math.floor(state.quizTimer/60);const s=(state.quizTimer%60).toString().padStart(2,'0');timerEl.textContent=`⏱ ${m}:${s}`;}
+  },1000);
+  buildStudentView('quizzes');
+}
+function pickAnswer(i){
+  if(state.quizState.selected!==null) return;
+  state.quizState.selected=i;
+  const q=state.activeQuiz.qs[state.quizState.qIdx];
+  document.querySelectorAll('.opt').forEach((el,idx)=>{
+    el.classList.add('dis');
+    if(idx===q.ans) el.classList.add('cor');
+    else if(idx===i) el.classList.add('wrg');
+  });
+  const exp=document.getElementById('exp-block');
+  if(exp) exp.classList.add('show');
+  const nb=document.getElementById('next-btn');
+  if(nb) nb.classList.add('on');
+}
+function nextQuestion(){
+  const s=state.quizState;
+  if(s.selected===null) return;
+  s.answers.push(s.selected);
+  if(s.qIdx+1>=state.activeQuiz.qs.length){
+    clearInterval(state.timerInterval);
+    s.done=true; s.selected=null;
+    buildStudentView('quizzes');
+  } else {
+    s.qIdx++; s.selected=null;
+    buildStudentView('quizzes');
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// NOTES FUNCTIONS
+// ═══════════════════════════════════════════════════════
+function addNote(key){
+  const inp=document.getElementById('note-inp');
+  if(!inp||!inp.value.trim()) return;
+  if(!state.lessonNotes[key]) state.lessonNotes[key]=[];
+  state.lessonNotes[key].push({text:inp.value.trim(),time:new Date().toLocaleTimeString()});
+  inp.value='';
+  const list=document.getElementById('note-list-'+key);
+  if(list){
+    list.innerHTML=state.lessonNotes[key].map((n,i)=>`<div class="sticky-note">${n.text}<span class="sticky-del" onclick="deleteNote('${key}',${i})">✕</span><div style="font-size:.63rem;color:var(--muted2);margin-top:4px;">${n.time}</div></div>`).join('');
+  }
+}
+function deleteNote(key,i){
+  state.lessonNotes[key].splice(i,1);
+  buildStudentView('lesson');
+}
+
+
+// ═══════════════════════════════════════════════════════
+// SMART LOCAL AI ENGINE — no API key needed
+// ═══════════════════════════════════════════════════════
+const AI_KB = {
+  // ── PYTHON ──
+  "list comprehension": {r:`**List comprehensions** are a concise way to create lists in Python.\n\n**Syntax:** \`[expression for item in iterable if condition]\`\n\n\`\`\`python\n# Traditional loop\nsquares = []\nfor x in range(10):\n    squares.append(x**2)\n\n# List comprehension — same result, one line!\nsquares = [x**2 for x in range(10)]\n# [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n\n# With condition (filter)\nevens = [x for x in range(20) if x % 2 == 0]\n# [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]\n\n# Nested: flatten a 2D list\nmatrix = [[1,2,3],[4,5,6],[7,8,9]]\nflat = [num for row in matrix for num in row]\n# [1, 2, 3, 4, 5, 6, 7, 8, 9]\n\`\`\`\n\n**Why use them?** Faster than loops (built in C internally), more readable, and Pythonic. Use for simple transforms — keep complex logic in regular loops for readability.`},
+  "decorator": {r:`**Decorators** wrap a function to modify or extend its behaviour — without changing the original function's code.\n\n\`\`\`python\n# A decorator is just a function that takes a function\ndef my_decorator(func):\n    def wrapper(*args, **kwargs):\n        print("Before the function runs")\n        result = func(*args, **kwargs)  # call original\n        print("After the function runs")\n        return result\n    return wrapper\n\n# Apply with @ syntax\n@my_decorator\ndef greet(name):\n    print(f"Hello, {name}!")\n\ngreet("Alex")\n# Before the function runs\n# Hello, Alex!\n# After the function runs\n\`\`\`\n\n**Real-world uses:**\n- \`@login_required\` — check auth before running a view\n- \`@cache\` — memoize expensive results\n- \`@retry\` — auto-retry on failure\n- \`@timer\` — measure execution time\n\n**Key insight:** \`@decorator\` is just syntactic sugar for \`func = decorator(func)\`.`},
+  "generator": {r:`**Generators** are functions that yield values one at a time — they're lazy (produce values on demand) and memory-efficient.\n\n\`\`\`python\n# Regular function — builds entire list in memory\ndef get_squares(n):\n    return [x**2 for x in range(n)]\n\n# Generator — yields one value at a time\ndef gen_squares(n):\n    for x in range(n):\n        yield x**2  # pauses here, resumes on next()\n\n# Usage\nfor val in gen_squares(1000000):  # uses almost no memory!\n    print(val)\n\n# Generator expression (like list comp but lazy)\ngen = (x**2 for x in range(10))\nprint(next(gen))  # 0\nprint(next(gen))  # 1\n\`\`\`\n\n**Generator vs Iterator:**\n- **Iterator:** any object with \`__next__()\` method\n- **Generator:** a function using \`yield\` — Python auto-creates the iterator protocol\n\n**When to use generators:** reading large files, infinite sequences, streaming data pipelines.`},
+  "lambda": {r:`**Lambda** creates a small anonymous function in a single expression.\n\n\`\`\`python\n# Syntax: lambda arguments: expression\ndouble = lambda x: x * 2\nprint(double(5))  # 10\n\n# Most useful inside other functions\nnumbers = [3, 1, 4, 1, 5, 9, 2, 6]\nnumbers.sort(key=lambda x: -x)  # sort descending\n# [9, 6, 5, 4, 3, 2, 1, 1]\n\n# With map/filter\nscores = [85, 92, 78, 95, 60]\npassed = list(filter(lambda s: s >= 70, scores))\n# [85, 92, 78, 95]\n\ndoubled = list(map(lambda s: s * 2, scores))\n\`\`\`\n\n**Limitation:** Only one expression — no statements, no multiple lines. For anything complex, use a regular \`def\`.`},
+  "class": {r:`**Classes** are blueprints for objects. They bundle data (attributes) and behaviour (methods) together.\n\n\`\`\`python\nclass BankAccount:\n    # Class variable — shared by all instances\n    bank_name = "AdaptIQ Bank"\n\n    def __init__(self, owner, balance=0):  # constructor\n        self.owner = owner      # instance variable\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance += amount\n        return self.balance\n\n    def withdraw(self, amount):\n        if amount > self.balance:\n            raise ValueError("Insufficient funds")\n        self.balance -= amount\n        return self.balance\n\n    def __str__(self):  # string representation\n        return f"{self.owner}'s account: ${self.balance}"\n\n# Usage\nacc = BankAccount("Alex", 1000)\nacc.deposit(500)\nacc.withdraw(200)\nprint(acc)  # Alex's account: $1300\n\`\`\`\n\n**4 pillars of OOP:**\n- **Encapsulation** — bundle data + methods, hide internals\n- **Inheritance** — child class extends parent class\n- **Polymorphism** — same method name, different behaviour\n- **Abstraction** — expose only what's necessary`},
+  // ── JAVASCRIPT ──
+  "closure": {r:`A **closure** is a function that "remembers" variables from its outer scope even after that outer function has returned.\n\n\`\`\`javascript\nfunction makeCounter() {\n    let count = 0;  // this variable is "closed over"\n\n    return function() {\n        count++;        // inner function still accesses count!\n        return count;\n    };\n}\n\nconst counter = makeCounter();\ncounter(); // 1\ncounter(); // 2\ncounter(); // 3\n// count is private — can't access it directly!\n\n// Practical example: factory function\nfunction multiply(factor) {\n    return (number) => number * factor;  // closes over factor\n}\n\nconst double = multiply(2);\nconst triple = multiply(3);\ndouble(5);  // 10\ntriple(5);  // 15\n\`\`\`\n\n**Why closures matter:**\n- **Data privacy** — create private variables in JS\n- **Partial application** — pre-fill some arguments\n- **Event handlers** — remember state between events\n- **Module pattern** — the foundation of JS modules`},
+  "promise": {r:`**Promises** represent a value that will be available in the future — they replace callback hell with cleaner chaining.\n\n\`\`\`javascript\n// Creating a promise\nconst fetchData = new Promise((resolve, reject) => {\n    setTimeout(() => {\n        const success = true;\n        if (success) resolve({ data: "Hello!" });\n        else reject(new Error("Failed to fetch"));\n    }, 1000);\n});\n\n// Consuming with .then/.catch\nfetchData\n    .then(result => console.log(result.data))  // "Hello!"\n    .catch(err => console.error(err.message));\n\n// async/await — cleaner syntax for the same thing\nasync function loadData() {\n    try {\n        const result = await fetchData;  // pauses here\n        console.log(result.data);\n    } catch (err) {\n        console.error(err.message);\n    }\n}\n\n// Promise.all — run multiple in parallel\nconst [users, posts] = await Promise.all([\n    fetch('/api/users').then(r => r.json()),\n    fetch('/api/posts').then(r => r.json())\n]);\n\`\`\`\n\n**States:** pending → fulfilled OR rejected. Once settled, state never changes.`},
+  "async": {r:`**async/await** is syntactic sugar over Promises — it makes async code read like synchronous code.\n\n\`\`\`javascript\n// Without async/await (callback hell)\nfetch('/api/user')\n    .then(res => res.json())\n    .then(user => fetch('/api/posts/' + user.id))\n    .then(res => res.json())\n    .then(posts => console.log(posts))\n    .catch(err => console.error(err));\n\n// With async/await — much cleaner!\nasync function getUserPosts() {\n    try {\n        const res = await fetch('/api/user');\n        const user = await res.json();\n\n        const postsRes = await fetch('/api/posts/' + user.id);\n        const posts = await postsRes.json();\n\n        return posts;\n    } catch (err) {\n        console.error('Error:', err);\n    }\n}\n\`\`\`\n\n**Key rules:**\n- \`await\` only works inside \`async\` functions\n- \`await\` pauses ONLY that function, not the whole program\n- Always use \`try/catch\` for error handling\n- Use \`Promise.all()\` to run independent tasks in parallel`},
+  "event loop": {r:`The **JavaScript Event Loop** is how JS handles async operations despite being single-threaded.\n\n**The pieces:**\n- **Call Stack** — where your code runs (LIFO)\n- **Web APIs** — browser handles timers, fetch, events\n- **Callback Queue** — completed callbacks wait here\n- **Microtask Queue** — Promises go here (higher priority!)\n- **Event Loop** — moves tasks from queue → stack when stack is empty\n\n\`\`\`javascript\nconsole.log('1');           // → Call stack → prints 1\n\nsetTimeout(() => {\n    console.log('2');       // → Web API → Callback Queue\n}, 0);\n\nPromise.resolve().then(() => {\n    console.log('3');       // → Microtask Queue (runs first!)\n});\n\nconsole.log('4');           // → Call stack → prints 4\n\n// Output: 1, 4, 3, 2\n// Why? Microtasks (Promises) drain before callbacks (setTimeout)\n\`\`\`\n\n**Interview key:** Promises always run before setTimeout, even \`setTimeout(fn, 0)\`. Microtask queue is always drained before the next callback queue item.`},
+  // ── DSA ──
+  "time complexity": {r:`**Time complexity** measures how an algorithm's runtime grows as input size (n) grows.\n\n**Big-O Cheat Sheet** (best → worst):\n\n| Notation | Name | Example |\n|---|---|---|\n| O(1) | Constant | Array access, hash lookup |\n| O(log n) | Logarithmic | Binary search |\n| O(n) | Linear | Loop through array |\n| O(n log n) | Log-linear | Merge sort, heap sort |\n| O(n²) | Quadratic | Nested loops, bubble sort |\n| O(2ⁿ) | Exponential | Recursive Fibonacci |\n| O(n!) | Factorial | All permutations |\n\n\`\`\`python\n# O(1) — same time regardless of n\ndef get_first(arr):\n    return arr[0]\n\n# O(n) — grows linearly with n\ndef find_max(arr):\n    max_val = arr[0]\n    for x in arr:      # n iterations\n        if x > max_val: max_val = x\n    return max_val\n\n# O(n²) — nested loops\ndef bubble_sort(arr):\n    for i in range(len(arr)):        # n\n        for j in range(len(arr)-1):  # n\n            if arr[j] > arr[j+1]: arr[j], arr[j+1] = arr[j+1], arr[j]\n\`\`\`\n\n**Rule:** Drop constants and lower-order terms. O(3n² + 5n + 2) → **O(n²)**`},
+  "binary search": {r:`**Binary Search** finds an element in a **sorted** array in O(log n) time by halving the search space each step.\n\n\`\`\`python\ndef binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n\n    while left <= right:\n        mid = (left + right) // 2\n\n        if arr[mid] == target:\n            return mid          # Found!\n        elif arr[mid] < target:\n            left = mid + 1      # Target is in right half\n        else:\n            right = mid - 1     # Target is in left half\n\n    return -1  # Not found\n\n# Example\narr = [1, 3, 5, 7, 9, 11, 13, 15]\nprint(binary_search(arr, 7))   # 3 (index)\nprint(binary_search(arr, 6))   # -1 (not found)\n\`\`\`\n\n**Complexity:**\n- Time: **O(log n)** — 1M elements needs only ~20 comparisons!\n- Space: **O(1)** iterative, O(log n) recursive\n\n**Common mistakes:** off-by-one errors on boundaries. Always use \`left <= right\` (not \`<\`).`},
+  "linked list": {r:`A **Linked List** is a chain of nodes where each node holds a value and a pointer to the next node.\n\n\`\`\`python\nclass Node:\n    def __init__(self, val):\n        self.val = val\n        self.next = None\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n\n    def append(self, val):\n        new_node = Node(val)\n        if not self.head:\n            self.head = new_node\n            return\n        curr = self.head\n        while curr.next:   # traverse to end\n            curr = curr.next\n        curr.next = new_node\n\n    def print_list(self):\n        curr = self.head\n        while curr:\n            print(curr.val, end=" -> ")\n            curr = curr.next\n        print("None")\n\nll = LinkedList()\nll.append(1); ll.append(2); ll.append(3)\nll.print_list()  # 1 -> 2 -> 3 -> None\n\`\`\`\n\n**Complexities:**\n- Access: **O(n)** — must traverse from head\n- Insert/Delete at head: **O(1)**\n- Insert/Delete at position: **O(n)**\n\n**vs Array:** Arrays have O(1) access but O(n) insert. Linked lists have O(1) insert at head but O(n) access.`},
+  "dynamic programming": {r:`**Dynamic Programming (DP)** solves complex problems by breaking them into overlapping subproblems and storing results to avoid recomputation.\n\n**Two approaches:**\n- **Top-down (Memoization):** recursion + cache\n- **Bottom-up (Tabulation):** fill table iteratively\n\n\`\`\`python\n# Classic: Fibonacci\n\n# Naive recursion — O(2ⁿ) — terrible!\ndef fib_naive(n):\n    if n <= 1: return n\n    return fib_naive(n-1) + fib_naive(n-2)\n\n# Top-down DP (memoization) — O(n)\ndef fib_memo(n, memo={}):\n    if n in memo: return memo[n]  # cache hit!\n    if n <= 1: return n\n    memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)\n    return memo[n]\n\n# Bottom-up DP (tabulation) — O(n) time, O(1) space\ndef fib_dp(n):\n    if n <= 1: return n\n    a, b = 0, 1\n    for _ in range(2, n+1):\n        a, b = b, a + b\n    return b\n\nprint(fib_dp(50))  # 12586269025 — instant!\n\`\`\`\n\n**When to use DP:** optimal substructure + overlapping subproblems. Common problems: knapsack, longest common subsequence, coin change, edit distance.`},
+  "quicksort": {r:`**Quicksort** is a divide-and-conquer sorting algorithm that picks a pivot and partitions the array around it.\n\n\`\`\`python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n\n    pivot = arr[len(arr) // 2]  # pick middle element\n    left   = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right  = [x for x in arr if x > pivot]\n\n    return quicksort(left) + middle + quicksort(right)\n\nprint(quicksort([3,6,8,10,1,2,1]))  # [1,1,2,3,6,8,10]\n\`\`\`\n\n**Complexity:**\n- Average: **O(n log n)** — pivot splits array evenly\n- Worst: **O(n²)** — sorted array with bad pivot (first/last)\n- Space: **O(log n)** recursion stack\n\n**vs Merge Sort:**\n- Quicksort: faster in practice (cache-friendly), in-place\n- Merge Sort: stable, guaranteed O(n log n), better for linked lists`},
+  "bfs": {r:`**BFS (Breadth-First Search)** explores a graph level by level using a **queue**. Finds shortest path in unweighted graphs.\n\n\`\`\`python\nfrom collections import deque\n\ndef bfs(graph, start):\n    visited = set()\n    queue = deque([start])\n    visited.add(start)\n    order = []\n\n    while queue:\n        node = queue.popleft()   # FIFO — process oldest first\n        order.append(node)\n\n        for neighbor in graph[node]:\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.append(neighbor)\n\n    return order\n\ngraph = {'A':['B','C'], 'B':['D','E'], 'C':['F'], 'D':[], 'E':[], 'F':[]}\nprint(bfs(graph, 'A'))  # ['A', 'B', 'C', 'D', 'E', 'F']\n\`\`\`\n\n**Complexity:** O(V + E) — vertices + edges\n\n**Use BFS when:** shortest path, level-order traversal, finding nearest node. **Use DFS when:** checking connectivity, topological sort, detecting cycles.`},
+  "hash table": {r:`A **Hash Table** (dict in Python, HashMap in Java) maps keys to values using a hash function for O(1) average lookups.\n\n\`\`\`python\n# Python dict IS a hash table\nstudent = {"name": "Alex", "grade": "A", "score": 95}\nprint(student["name"])   # O(1) lookup\n\n# Classic use: frequency counter\ndef count_chars(s):\n    freq = {}\n    for c in s:\n        freq[c] = freq.get(c, 0) + 1  # O(1) per operation\n    return freq\n\ncount_chars("hello")  # {'h':1, 'e':1, 'l':2, 'o':1}\n\n# Two Sum — classic interview problem\ndef two_sum(nums, target):\n    seen = {}  # value -> index\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:         # O(1) lookup!\n            return [seen[complement], i]\n        seen[num] = i\n    return []\n\ntwo_sum([2, 7, 11, 15], 9)  # [0, 1]\n\`\`\`\n\n**Complexity:** O(1) avg for get/set/delete. O(n) worst case (all keys collide).\n\n**Hash collision** is handled by chaining (linked list per bucket) or open addressing.`},
+  // ── OOP ──
+  "inheritance": {r:`**Inheritance** lets a child class reuse and extend a parent class — it models "is-a" relationships.\n\n\`\`\`python\nclass Animal:          # Parent / Base class\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return "..."\n\n    def __str__(self):\n        return f"{self.__class__.__name__}({self.name})"\n\nclass Dog(Animal):     # Child class — inherits Animal\n    def speak(self):   # Override parent method\n        return f"{self.name} says: Woof!"\n\n    def fetch(self):   # New method only in Dog\n        return f"{self.name} fetches the ball!"\n\nclass Cat(Animal):\n    def speak(self):\n        return f"{self.name} says: Meow!"\n\ndog = Dog("Rex")\ncat = Cat("Luna")\n\nprint(dog.speak())   # Rex says: Woof!\nprint(cat.speak())   # Luna says: Meow!\nprint(dog.fetch())   # Rex fetches the ball!\n\n# isinstance checks\nprint(isinstance(dog, Dog))     # True\nprint(isinstance(dog, Animal))  # True — Dog IS an Animal\n\`\`\`\n\n**super()** calls parent class methods:\n\`\`\`python\nclass GuideDog(Dog):\n    def __init__(self, name, owner):\n        super().__init__(name)  # call Dog/Animal __init__\n        self.owner = owner\n\`\`\``},
+  "polymorphism": {r:`**Polymorphism** means "many forms" — the same method name behaves differently depending on the object.\n\n\`\`\`python\nclass Shape:\n    def area(self):\n        raise NotImplementedError\n\nclass Circle(Shape):\n    def __init__(self, r): self.r = r\n    def area(self): return 3.14159 * self.r ** 2\n\nclass Rectangle(Shape):\n    def __init__(self, w, h): self.w = w; self.h = h\n    def area(self): return self.w * self.h\n\nclass Triangle(Shape):\n    def __init__(self, b, h): self.b = b; self.h = h\n    def area(self): return 0.5 * self.b * self.h\n\n# Polymorphism in action — same code, different behaviour\nshapes = [Circle(5), Rectangle(4, 6), Triangle(3, 8)]\nfor shape in shapes:\n    print(f"{shape.__class__.__name__}: {shape.area():.2f}")\n# Circle: 78.54\n# Rectangle: 24.00\n# Triangle: 12.00\n\`\`\`\n\n**Duck typing in Python:** "If it walks like a duck and quacks like a duck, it IS a duck." Python doesn't require explicit interfaces — if an object has the right method, it works.`},
+  // ── JAVA ──
+  "java streams": {r:`**Java Streams** (Java 8+) let you process collections with a functional, pipeline-style approach.\n\n\`\`\`java\nimport java.util.*;\nimport java.util.stream.*;\n\nList<Integer> numbers = Arrays.asList(1,2,3,4,5,6,7,8,9,10);\n\n// Filter → Map → Collect\nList<Integer> result = numbers.stream()\n    .filter(n -> n % 2 == 0)   // keep evens: [2,4,6,8,10]\n    .map(n -> n * n)            // square each: [4,16,36,64,100]\n    .collect(Collectors.toList());\n\n// Sum with reduce\nint sum = numbers.stream()\n    .reduce(0, Integer::sum);   // 55\n\n// Average\nOptionalDouble avg = numbers.stream()\n    .mapToInt(Integer::intValue)\n    .average();                 // 5.5\n\n// Group students by grade\nMap<String, List<Student>> byGrade = students.stream()\n    .collect(Collectors.groupingBy(Student::getGrade));\n\`\`\`\n\n**Lazy evaluation:** Intermediate operations (filter, map) don't execute until a terminal operation (collect, reduce, forEach) is called.\n\n**Parallel streams:** \`.parallelStream()\` for multi-core processing on large datasets.`},
+  // ── GENERAL / SYSTEM DESIGN ──
+  "rest": {r:`**REST (Representational State Transfer)** is an architectural style for APIs using HTTP methods to perform CRUD operations.\n\n**HTTP Methods → CRUD:**\n| Method | Action | Example |\n|---|---|---|\n| GET | Read | GET /users/123 |\n| POST | Create | POST /users |\n| PUT | Update (full) | PUT /users/123 |\n| PATCH | Update (partial) | PATCH /users/123 |\n| DELETE | Delete | DELETE /users/123 |\n\n\`\`\`javascript\n// REST API example with fetch\n// GET — fetch a user\nconst user = await fetch('/api/users/123').then(r => r.json());\n\n// POST — create a user\nconst newUser = await fetch('/api/users', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ name: 'Alex', email: 'alex@example.com' })\n}).then(r => r.json());\n\n// DELETE\nawait fetch('/api/users/123', { method: 'DELETE' });\n\`\`\`\n\n**REST principles:** Stateless, Client-Server, Cacheable, Uniform Interface, Layered System.\n\n**REST vs GraphQL:** REST has multiple endpoints per resource; GraphQL has one endpoint and the client specifies exactly what data it needs.`},
+  "load balancing": {r:`**Load Balancing** distributes incoming traffic across multiple servers to prevent overload and improve availability.\n\n**Algorithms:**\n- **Round Robin** — rotate requests equally across servers\n- **Least Connections** — send to server with fewest active connections\n- **IP Hash** — same client always goes to same server (sticky sessions)\n- **Weighted** — more powerful servers get more traffic\n\n**Types:**\n- **L4 (Transport)** — routes by IP + port, very fast\n- **L7 (Application)** — routes by URL, headers, cookies (smarter)\n\n\`\`\`\nClient → Load Balancer → [Server 1]\n                       → [Server 2]\n                       → [Server 3]\n\nHealth checks: LB pings each server every few seconds.\nIf a server fails → remove it from the pool automatically.\n\`\`\`\n\n**Key concepts:**\n- **Horizontal scaling** — add more servers (what LB enables)\n- **Vertical scaling** — upgrade one server (has limits)\n- **Session persistence** — keep user on same server for stateful apps\n- **SSL termination** — LB handles HTTPS, passes HTTP internally`},
+};
+
+// Keyword map for matching questions to KB entries
+const AI_KEYWORDS = [
+  ["list comprehension", ["comprehension","list comp"]],
+  ["decorator", ["decorator","@","wrap function"]],
+  ["generator", ["generator","yield","lazy"]],
+  ["lambda", ["lambda","anonymous function"]],
+  ["class", ["class","__init__","constructor","oop basics"]],
+  ["closure", ["closure","lexical scope","closed over"]],
+  ["promise", ["promise","then","catch","resolve","reject"]],
+  ["async", ["async","await","asynchronous","async/await"]],
+  ["event loop", ["event loop","call stack","microtask","macrotask"]],
+  ["time complexity", ["time complexity","big o","big-o","space complexity","o(n)","o(log"]],
+  ["binary search", ["binary search"]],
+  ["linked list", ["linked list","node.next","singly linked","doubly linked"]],
+  ["dynamic programming", ["dynamic programming","memoization","tabulation","dp problem","overlapping subproblem"]],
+  ["quicksort", ["quicksort","quick sort","pivot"]],
+  ["bfs", ["bfs","breadth first","breadth-first","shortest path graph"]],
+  ["hash table", ["hash","hashmap","dictionary","freq count","two sum"]],
+  ["inheritance", ["inheritance","extends","parent class","child class","super()"]],
+  ["polymorphism", ["polymorphism","duck typing","override","overriding"]],
+  ["java streams", ["stream","collectors","maptoInt","java stream"]],
+  ["rest", ["rest api","http method","get post put delete","crud","restful"]],
+  ["load balancing", ["load balanc","horizontal scal","round robin","least connection"]],
+];
+
+function findKBAnswer(question) {
+  const q = question.toLowerCase();
+  for (const [key, keywords] of AI_KEYWORDS) {
+    if (keywords.some(kw => q.includes(kw)) || q.includes(key)) {
+      return AI_KB[key]?.r || null;
+    }
+  }
+  return null;
+}
+
+function generateSmartReply(question, topic) {
+  // Try exact KB match first
+  const kb = findKBAnswer(question);
+  if (kb) return kb;
+
+  const q = question.toLowerCase();
+
+  // Greetings
+  if (/^(hi|hello|hey|sup|what'?s up|howdy)/i.test(q)) {
+    return `Hey! 👋 I'm your **AdaptIQ AI Tutor**. I'm here to help you master programming concepts.\n\nI have deep knowledge on:\n- 🐍 **Python** — comprehensions, decorators, generators, classes, OOP\n- ⚡ **JavaScript** — closures, promises, async/await, event loop\n- ☕ **Java** — OOP, streams, generics, Spring\n- 🌳 **DSA** — time complexity, sorting, trees, graphs, dynamic programming\n- 🏗️ **System Design** — REST, load balancing, databases\n\nWhat would you like to learn today?`;
+  }
+
+  // "What is X" / "Explain X" / "How does X work" patterns
+  const whatIs = q.match(/(?:what is|what's|explain|how (?:does|do)|tell me about|describe)\s+(.+)/);
+  const topicWord = whatIs ? whatIs[1].replace(/[?!.]/g,'').trim() : null;
+  if (topicWord) {
+    const kb2 = findKBAnswer(topicWord);
+    if (kb2) return kb2;
+  }
+
+  // Topic-based fallbacks
+  const topicReplies = {
+    'Python': `Great Python question! For **"${question}"**, here are the key points:\n\n**Python fundamentals to master:**\n- Data types: lists, dicts, sets, tuples\n- Control flow: if/elif/else, for/while loops\n- Functions: def, *args, **kwargs, default params\n- List comprehensions: \`[x*2 for x in range(10)]\`\n- Classes & OOP: __init__, self, inheritance\n- File I/O: \`with open('file.txt') as f\`\n\nTry asking me specifically about: **decorators**, **generators**, **list comprehensions**, **classes**, or **lambda functions** for a detailed explanation with code examples!`,
+    'JavaScript': `Great JS question! For **"${question}"**:\n\n**Core JavaScript concepts:**\n- \`var\` vs \`let\` vs \`const\` (use const by default!)\n- Arrow functions: \`const fn = (x) => x * 2\`\n- Template literals: \`\`Hello \${name}!\`\`\`\n- Destructuring: \`const {name, age} = user\`\n- Spread operator: \`const merged = {...obj1, ...obj2}\`\n- Modules: \`import/export\`\n\nAsk me about: **closures**, **promises**, **async/await**, or **the event loop** for deep dives!`,
+    'DSA': `Good DSA question! For **"${question}"**:\n\n**Essential DSA topics:**\n- **Arrays & Strings** — O(1) access, O(n) search\n- **Hash Tables** — O(1) average lookup (Python dict, JS Map)\n- **Linked Lists** — O(1) insert at head, O(n) access\n- **Trees** — BST, DFS/BFS traversal, O(log n) operations\n- **Graphs** — BFS (shortest path), DFS (cycle detection)\n- **Sorting** — QuickSort O(n log n) avg, MergeSort stable O(n log n)\n- **DP** — memoization vs tabulation\n\nAsk about a specific topic for full code examples and complexity analysis!`,
+    'General': `Great question: **"${question}"**\n\nHere's what I can help you with:\n\n**Popular topics with full explanations:**\n- **Time Complexity** — Big-O notation and examples\n- **Closures** — JavaScript scope and memory\n- **List Comprehensions** — Pythonic one-liners\n- **Dynamic Programming** — memoization, tabulation\n- **Binary Search** — O(log n) explained with code\n- **OOP** — inheritance, polymorphism, encapsulation\n- **Async/Await** — promises and async patterns\n- **REST APIs** — HTTP methods, CRUD\n\nJust ask directly, e.g. *"Explain closures"* or *"How does binary search work?"*`,
+  };
+
+  return topicReplies[topic] || topicReplies['General'];
+}
+
+// ═══════════════════════════════════════════════════════
+// QUICK AI (Lesson sidebar) — uses local engine
+// ═══════════════════════════════════════════════════════
+function quickAsk(){
+  const inp=document.getElementById('quick-ai-inp');
+  if(!inp||!inp.value.trim()) return;
+  const q=inp.value.trim(); inp.value='';
+  const out=document.getElementById('quick-ai-out');
+  if(out){out.textContent='🤔 Thinking...';out.classList.add('has-reply');}
+  setTimeout(()=>{
+    const lesson=state.activeLesson;
+    const context = lesson?.title || 'Programming';
+    const reply = findKBAnswer(q) || `Good question about "${q}" in the context of ${context}. Try asking in the full AI Assistant for a detailed answer with code examples!`;
+    // Strip markdown for quick sidebar (plain text)
+    const plain = reply.replace(/```[\s\S]*?```/g,'[code example]').replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\n/g,' ').substring(0,200)+'...';
+    state.quickAiReply=plain;
+    if(out){out.textContent=plain;out.classList.add('has-reply');}
+  }, 400);
+}
+
+// ═══════════════════════════════════════════════════════
+// AI MESSAGE FORMATTER — renders code blocks, bold, lists
+// ═══════════════════════════════════════════════════════
+function formatAIMsg(text) {
+  // Escape HTML first
+  let safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  // Code blocks with language hint ```lang\ncode```
+  safe = safe.replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+    return `<div class="ai-code-block">${lang?`<div class="ai-code-lang">${lang}</div>`:''}${code.trim()}</div>`;
+  });
+  // Inline code `code`
+  safe = safe.replace(/`([^`]+)`/g, '<code class="ai-inline-code">$1</code>');
+  // Bold **text**
+  safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  // Italic *text*
+  safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  // Unordered lists (lines starting with - or *)
+  safe = safe.replace(/^[-•]\s+(.+)$/gm, '<li>$1</li>');
+  safe = safe.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
+  // Numbered lists
+  safe = safe.replace(/^\d+\.\s+(.+)$/gm, '<li>$1</li>');
+  // Headers ### ## #
+  safe = safe.replace(/^###\s+(.+)$/gm, '<h4 style="margin:10px 0 4px;color:var(--text);font-family:\'Bricolage Grotesque\',sans-serif;">$1</h4>');
+  safe = safe.replace(/^##\s+(.+)$/gm, '<h3 style="margin:12px 0 5px;color:var(--text);font-family:\'Bricolage Grotesque\',sans-serif;">$1</h3>');
+  // Line breaks (only outside code blocks)
+  safe = safe.replace(/\n/g, '<br>');
+  return safe;
+}
+
+// ═══════════════════════════════════════════════════════
+// FULL AI ASSISTANT — smart local engine, no API needed
+// ═══════════════════════════════════════════════════════
+function sendAI(){
+  const inp=document.getElementById('ai-inp');
+  if(!inp||!inp.value.trim()||state.aiLoading) return;
+  const msg=inp.value.trim(); inp.value='';
+  state.aiMsgs.push({role:'user',content:msg,time:'now'});
+  state.aiLoading=true;
+  buildStudentView('ai-assistant');
+  scrollAI();
+  // Simulate thinking delay for realistic feel
+  const thinkTime = 400 + Math.random()*600;
+  setTimeout(()=>{
+    const reply = generateSmartReply(msg, state.aiTopic);
+    state.aiMsgs.push({role:'assistant',content:reply,time:'now'});
+    state.aiLoading=false;
+    buildStudentView('ai-assistant');
+    scrollAI();
+  }, thinkTime);
+}
+function scrollAI(){setTimeout(()=>{const c=document.getElementById('ai-msgs-cont');if(c)c.scrollTop=c.scrollHeight;},80);}
+
+// ═══════════════════════════════════════════════════════
+// NOTIFICATIONS
+// ═══════════════════════════════════════════════════════
+function buildNotifs(){
+  const list=document.getElementById('notif-list');
+  if(!list) return;
+  list.innerHTML=NOTIFS.map(n=>`<div class="notif-it ${n.unread?'unr':''}"><div style="font-size:.79rem;line-height:1.5;color:var(--text2);">${n.msg}</div><div style="font-size:.67rem;color:var(--muted);margin-top:4px;">${n.t}</div></div>`).join('');
+}
+function toggleNotif(){
+  document.getElementById('notif-panel').classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════════════════
+// POST-RENDER HOOKS
+// ═══════════════════════════════════════════════════════
+function postRender(v){
+  if(v==='quizzes'&&state.activeQuiz&&!state.quizState){
+    // Show active quiz start screen — already handled by buildQuizzes check
+    // Start quiz if activeQuiz set but no quizState
+    setTimeout(()=>{if(state.activeQuiz&&!state.quizState)startNewQuiz();},50);
+  }
+  if(v==='ai-assistant') scrollAI();
+}
+
+// ═══════════════════════════════════════════════════════
+// LIVE EVENTS (Admin)
+// ═══════════════════════════════════════════════════════
+function startLiveEvents(){
+  const pool=[
+    {c:'#2f9e44',t:'Student completed DSA quiz — 92%'},
+    {c:'#3b5bdb',t:'New enrollment: JavaScript & Web Dev'},
+    {c:'#7950f2',t:'AI detected gap in Async/Await concepts'},
+    {c:'#e67700',t:'Python ML assignment submitted'},
+    {c:'#0c8599',t:'C++ pointers quiz completed — 85%'},
+    {c:'#f0b429',t:'Java OOP module unlocked'},
+  ];
+  setInterval(()=>{
+    const ev=pool[Math.floor(Math.random()*pool.length)];
+    state.liveEvents=[{...ev,tm:'Just now'},...state.liveEvents.slice(0,5)];
+    const el=document.getElementById('live-events-list');
+    if(el) el.innerHTML=state.liveEvents.map(e=>`<div class="lev-row" style="animation:fadeUp .3s ease;"><div class="lev-dot" style="background:${e.c};"></div><div style="flex:1;"><div style="font-size:.75rem;line-height:1.42;color:var(--text2);">${e.t}</div></div><span style="font-size:.63rem;color:var(--muted2);white-space:nowrap;">${e.tm}</span></div>`).join('');
+  },5000);
+}
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+window.addEventListener('load',()=>{
+  if(currentUser){
+    launchApp(currentUser.role, currentUser);
+  }
+});
+</script>
+</body>
+</html>
